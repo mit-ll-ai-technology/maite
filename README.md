@@ -1,4 +1,4 @@
-# MAITE (Modular AI Trustworthy Engineering)
+# MAITE (Modular AI Test & Evaluation)
 
 <p align="center">
   <a>
@@ -23,69 +23,152 @@
   </p>
 </p>
 
-MAITE is a library of common types, protocols (a.k.a. structural subtypes), and utilities for the test and evaluation (T&E) of supervised machine learning models. It is being developed under the [Joint AI T&E Infrastructure Capability (JATIC)](https://gitlab.jatic.net/home/) program. Its goal is to streamline the development of JATIC Python projects by ensuring seamless, synergistic workflows when working with MAITE-conforming Python packages for different T&E tasks. To this end, MAITE seeks to eliminate redundancies that would otherwise be shared across – and burden – separate efforts in machine learning test and evaluation. MAITE is designed to be a low-dependency, frequently-improved Python package that is installed by JATIC projects. The following is a brief overview of the current state of its submodules.
+MAITE (Modular AI Test & Evaluation) is a Python library that makes testing AI models more streamlined and reliable. MAITE defines standardized interfaces for key AI components (such as models, datasets, metrics, and augmentations) and provides high-level utilities (such as the evaluate and predict tasks) that work with any components that conform to the interfaces. This interoperability helps users create reusable components and workflows that rigorously assess the specific challenges their AI system might encounter when deployed. MAITE is being developed under the [Joint AI T&E Infrastructure Capability (JATIC)](https://cdao.pages.jatic.net/public/) program and provides the standardized interfaces that other JATIC capabilities adhere to such as image perturbations from [NRTK](https://github.com/Kitware/nrtk), dataset analysis tools from [DataEval](https://github.com/aria-ml/dataeval), dataset and model implementations from [DataMAITE](https://github.com/openteams-ai/datamaite) and [ModelMAITE](https://github.com/openteams-ai/modelmaite), and orchestration tools such as [CheckMAITE](https://github.com/openteams-ai/checkmaite).
 
-## Installation
+## Why MAITE?
+
+AI is powering advances in many different domains such as computer vision, natural language, and autonomous systems. Although AI systems (using deep neural networks) often surpass human-level performance, they are often vulnerable to both naturally arising challenges and malicious attacks. For example, they can fail when the environment changes (e.g., when new objects are sensed under different lighting conditions) or when inputs are corrupted by noise. They are also susceptible to small, carefully crafted input modifications designed to confuse AI models while remaining imperceptible to humans (known as digital "adversarial examples") as well as their physical world analogues. Moreover, the confidence scores reported by AI systems along with their predictions can be poorly calibrated, leading to issues with user trust. Thus, it is critical to understand and mitigate any vulnerabilities or limitations affecting an AI model so that it can be trusted to perform as expected when deployed.
+
+The landscape of open-source AI test and evaluation (T&E) tools is expansive and constantly growing--not only in terms of the variety of components available (models, datasets, augmentations, and metrics), but also in terms of library authors, frameworks (e.g., PyTorch, TensorFlow, JAX), modalities (e.g., images, sound, text, internet traffic), subproblems (e.g., image classification, object detection, text classification), and applications (e.g., vehicle identification, network activity classification, facial recognition). However, separately developed software tools that work on the same problem rarely work seamlessly together, creating the need for ad-hoc compatibility shims that can be time consuming and fragile. This is the problem that the MAITE library is trying to solve within the diverse ecosystem of T&E libraries.
+
+## Test & Evaluation Tasks
+
+MAITE's protocols and high-level T&E utilities such as `evaluate` and `predict` allows users to execute T&E tasks such as:
+* Evaluating the performance of a model on a (clean) dataset
+* Evaluating the performance of a model on a synthetically perturbed dataset
+* Evaluating the performance of a model with respect to increasing levels of perturbation severity
+* Getting the predictions of a model on a (clean) dataset
+* Getting the predictions of a model on a synthetically perturbed dataset
+
+Additional T&E tasks are enabled by the broader JATIC ecosystem, e.g., model analysis/explainability (e.g., saliency maps) with XAITK and dataset analysis (e.g., outlier detection) with DataEval.
+
+## Getting Started
+
+### Installation
 
 MAITE is architecture independent and has been tested on Linux and macOS systems. There are no inherent requirements related to memory, GPUs, or internet connectivity. However, models and/or datasets being used with MAITE may have their own requirements. For example, a MAITE-compliant model wrapper backed by a model hosted online would require internet access, and a dataset that loads all data points into memory would require a certain amount of RAM.
 
-### From Python Package Index (PyPI)
-To install from the Python Package Index (PyPI), run:
-
+To install the current version the Python Package Index (PyPI), run:
 ```console
 pip install maite
 ```
 
-> :information_source: You can install MAITE for a given release tag, e.g. `v0.9.4`, by running:
->
->```console
->$ pip install git+ssh://git@github.com/mit-ll-ai-technology/maite.git@v0.9.4
->```
-
-### From Source
-
-To clone this repository and install from source, run:
-
+To install the current version from conda-forge, run
 ```console
-$ git clone https://github.com/mit-ll-ai-technology/maite
-$ cd maite
-$ pip install .
+conda install -c conda-forge maite
 ```
 
-## maite.protocols
+To install from source, run:
+```console
+git clone https://github.com/mit-ll-ai-technology/maite
+cd maite
+pip install .
+```
 
-*Common types for machine learning test and evaluation*
+### Evaluation Example
 
-The `protocols` subpackage defines common types – such as an inference-mode object detector – to be leveraged across JATIC projects. These are specifically designed to be [Python protocol classes](https://peps.python.org/pep-0544/), which support structural subtyping. As a result, developers and users can satisfy MAITE-typed interfaces without having to explicitly subclass. This ability helps to promote common interfaces across JATIC projects without introducing explicit inter-dependencies between them.
-
-### Pyright Static Type Checking in Code
+We illustrate MAITE protocols and the `evaluate` task with a toy image classification example, but the same pattern applies to any AI problem.
 
 ```python
->>> def f(x: str):
-...     return 1 + x
->>> pyright_analyze(f)
-{'version': '1.1.281',
-  'time': '1669686515154',
-  'generalDiagnostics': [{'file': 'source.py',
-    'severity': 'error',
-    'message': 'Operator "+" not supported for types "Literal[1]" and "str"\n\xa0\xa0Operator "+" not supported for types "Literal[1]" and "str"',
-    'range': {'start': {'line': 1, 'character': 11},
-    'end': {'line': 1, 'character': 16}},
-    'rule': 'reportGeneralTypeIssues'}],
-  'summary': {'filesAnalyzed': 20,
-  'errorCount': 1,
-  'warningCount': 0,
-  'informationCount': 0,
-  'timeInSec': 0.319}}
+import numpy as np
+import numpy.typing as npt
+from collections.abc import Sequence
+from maite.protocols import ArrayLike, DatasetMetadata, DatumMetadata, MetricMetadata, ModelMetadata
+from maite.protocols import image_classification as ic
+from maite.tasks import evaluate
 ```
 
-## maite.utils
+We set up a tiny three-class problem in which the class of an image is the index of its brightest channel.
 
-*General utilities*
+```python
+def make_image(bright_channel: int) -> npt.NDArray:
+    img = np.full((3, 4, 4), 0.1)
+    img[bright_channel] = 0.9
+    return img
 
-- Functions for validating the types and values of user arguments, with explicit and consistent user-error messages, that raise MAITE-customized exceptions.
-- Specialized PyTorch utilities to help facilitate safe and ergonomic code patterns for manipulating stateful torch objects
-- Other quality assurance and convenience functions that may be widely useful across projects
+
+images = [make_image(c) for c in [0, 1, 2, 0]]
+targets = [np.eye(3)[t] for t in [0, 1, 2, 1]]  # note: last image is mislabeled
+```
+
+We create a Model that predicts the brightest-channel class for each image in a batch, returning a prediction vector per image.
+
+```python
+class ChannelClassifier:
+    metadata: ModelMetadata = {"id": "ChannelClassifier"}
+
+    def __call__(self, batch: Sequence[ArrayLike]) -> Sequence[npt.NDArray]:
+        preds = []
+        for x in batch:
+            cls = int(np.asarray(x).mean(axis=(1, 2)).argmax())
+            preds.append(np.eye(3)[cls])
+        return preds
+```
+We define a Metric that accumulates predictions and targets across batches and computes accuracy on compute.
+
+```python
+class Accuracy:
+    metadata: MetricMetadata = {"id": "accuracy"}
+
+    def __init__(self) -> None:
+        self.reset()
+
+    def reset(self) -> None:
+        self._correct = 0
+        self._total = 0
+
+    def update(
+        self,
+        preds: Sequence[ArrayLike],
+        targets: Sequence[ArrayLike],
+        metadata: Sequence[DatumMetadata],
+    ) -> None:
+        pred_classes = np.vstack([np.asarray(p) for p in preds]).argmax(axis=1)
+        true_classes = np.vstack([np.asarray(t) for t in targets]).argmax(axis=1)
+        self._correct += int((pred_classes == true_classes).sum())
+        self._total += len(pred_classes)
+
+    def compute(self) -> dict[str, float]:
+        return {"accuracy": self._correct / self._total}
+```
+We create a Dataset that returns an (input, target, metadata) 3-tuple per index.
+
+```python
+class ImageDataset:
+    metadata: DatasetMetadata = {"id": "example_dataset"}
+
+    def __init__(self, images: list[npt.NDArray], targets: list[npt.NDArray]) -> None:
+        self.images = images
+        self.targets = targets
+
+    def __len__(self) -> int:
+        return len(self.images)
+
+    def __getitem__(self, i: int) -> tuple[npt.NDArray, npt.NDArray, DatumMetadata]:
+        md: DatumMetadata = {"id": i}
+        return self.images[i], self.targets[i], md
+```
+We typehint each instance against its protocol so a static type checker can verify compliance, then run `evaluate`. Passing a dataset (rather than a dataloader) lets `evaluate` build batches of `batch_size` internally.
+
+```python
+model: ic.Model = ChannelClassifier()
+metric: ic.Metric = Accuracy()
+dataset: ic.Dataset = ImageDataset(images, targets)
+metric_results, _, _ = evaluate(
+    model=model,
+    metric=metric,
+    dataset=dataset,
+    batch_size=2,
+)
+
+print(metric_results)
+```
+
+Three of the four images are classified in agreement with their (possibly noisy) targets, so the output is:
+
+```python
+{"accuracy": 0.75}
+```
 
 ## Contributing
 
@@ -95,7 +178,7 @@ We welcome contributions to MAITE! Please see [CONTRIBUTING.md](CONTRIBUTING.md)
 
 DISTRIBUTION STATEMENT A. Approved for public release. Distribution is unlimited.
 
-© 2024 MASSACHUSETTS INSTITUTE OF TECHNOLOGY
+© 2024-2026 MASSACHUSETTS INSTITUTE OF TECHNOLOGY
 
 * Subject to FAR 52.227-11 – Patent Rights – Ownership by the Contractor (May 2014)
 * SPDX-License-Identifier: MIT
