@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+
+<html data-content_root="./" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Welcome to MAITE’s documentation! — maite 0.10.6.dev2+g6d3f9ff53 documentation</title>
+<script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+<!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+<noscript>
+<style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+</noscript>
+<!-- Loaded before other Sphinx assets -->
+<link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet"/>
+<link href="_static/pygments.css?v=8f2a1f02" rel="stylesheet" type="text/css"/>
+<link href="_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="_static/sphinx-codeautolink.css?v=b2176991" rel="stylesheet" type="text/css"/>
+<link href="_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
+<link href="_static/custom.css?v=aaea0675" rel="stylesheet" type="text/css"/>
+<!-- So that users can add custom icons -->
+<script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+<!-- Pre-loaded scripts that we'll load fully later -->
+<link as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<link as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" rel="preload"/>
+<script src="_static/documentation_options.js?v=a7765025"></script>
+<script src="_static/doctools.js?v=fd6eb6e6"></script>
+<script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="_static/copybutton.js?v=30646c52"></script>
+<script async="async" src="https://www.googletagmanager.com/gtag/js?id=UA-115029372-2"></script>
+<script src="_static/gtag.js"></script>
+<script src="_static/design-tabs.js?v=f930bc37"></script>
+<script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+<script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+<script src="_static/pypi_icon.js?v=74687d30"></script>
+<script src="_static/condaforge_icon.js?v=19caf20c"></script>
+<script src="_static/anaconda_icon.js?v=e3074ad8"></script>
+<link href="genindex.html" rel="index" title="Index"/>
+<link href="search.html" rel="search" title="Search"/>
+<link href="tutorials.html" rel="next" title="Tutorials"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="en" name="docsearch:language"/>
+<meta content="0.10.6" name="docsearch:version"/>
+</head>
+<body data-bs-root-margin="0px 0px -60%" data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-default-mode="" data-offset="180">
+<div class="skip-link d-print-none" id="pst-skip-link"><a href="#main-content">Skip to main content</a></div>
+<div id="pst-scroll-pixel-helper"></div>
+<button class="btn rounded-pill" id="pst-back-to-top" type="button">
+<i class="fa-solid fa-arrow-up"></i>Back to top</button>
+<dialog id="pst-search-dialog">
+<form action="search.html" class="bd-search d-flex align-items-center" method="get">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input aria-label="Search the docs ..." autocapitalize="off" autocomplete="off" autocorrect="off" class="form-control" name="q" placeholder="Search the docs ..." spellcheck="false" type="search"/>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+</dialog>
+<div class="pst-async-banner-revealer d-none">
+<aside aria-label="Version warning" class="d-none d-print-none" id="bd-header-version-warning"></aside>
+</div>
+<header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+<button aria-label="Site navigation" class="pst-navbar-icon sidebar-toggle primary-toggle">
+<span class="fa-solid fa-bars"></span>
+</button>
+<div class="navbar-header-items__start">
+<div class="navbar-item">
+<a class="navbar-brand logo" href="#">
+<p class="title logo__title">maite 0.10.6.dev2+g6d3f9ff53 documentation</p>
+</a></div>
+</div>
+<div class="navbar-header-items">
+<div class="me-auto navbar-header-items__center">
+<div class="navbar-item">
+<nav>
+<ul class="bd-navbar-elements navbar-nav">
+<li class="nav-item">
+<a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+<li class="nav-item">
+<a class="nav-link nav-internal" href="how_tos.html">
+    How-To Guides
+  </a>
+</li>
+<li class="nav-item">
+<a class="nav-link nav-internal" href="explanation.html">
+    Explanation
+  </a>
+</li>
+<li class="nav-item">
+<a class="nav-link nav-internal" href="api_reference.html">
+    Reference
+  </a>
+</li>
+<li class="nav-item dropdown">
+<button aria-controls="pst-nav-more-links" aria-expanded="false" class="btn dropdown-toggle nav-item" data-bs-toggle="dropdown" type="button">
+                    More
+                </button>
+<ul class="dropdown-menu" id="pst-nav-more-links">
+<li class="">
+<a class="nav-link dropdown-item nav-internal" href="glossary.html">
+    Glossary
+  </a>
+</li>
+<li class="">
+<a class="nav-link dropdown-item nav-internal" href="changes.html">
+    Changelog
+  </a>
+</li>
+</ul>
+</li>
+</ul>
+</nav></div>
+</div>
+<div class="navbar-header-items__end">
+<div class="navbar-item navbar-persistent--container">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+</div>
+<div class="navbar-item"><ul aria-label="Icon Links" class="navbar-icon-links">
+<li class="nav-item">
+<a class="nav-link pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" href="https://github.com/mit-ll-ai-technology/maite" rel="noopener" target="_blank" title="GitHub"><i aria-hidden="true" class="fa-brands fa-github fa-lg"></i>
+<span class="sr-only">GitHub</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" href="https://pypi.org/project/maite/" rel="noopener" target="_blank" title="PyPI"><i aria-hidden="true" class="fa-custom fa-pypi fa-lg"></i>
+<span class="sr-only">PyPI</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" href="https://anaconda.org/conda-forge/maite" rel="noopener" target="_blank" title="Anaconda"><i aria-hidden="true" class="fa-custom fa-anaconda fa-lg"></i>
+<span class="sr-only">Anaconda</span></a>
+</li>
+</ul></div>
+<div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+<button aria-controls="pst-version-switcher-list-2" aria-haspopup="listbox" aria-label="Version switcher list" class="version-switcher__button btn btn-sm dropdown-toggle" data-bs-toggle="dropdown" id="pst-version-switcher-button-2" type="button">
+    Choose version  <!-- this text may get changed later by javascript -->
+<span class="caret"></span>
+</button>
+<div aria-labelledby="pst-version-switcher-button-2" class="version-switcher__menu dropdown-menu list-group-flush py-0" id="pst-version-switcher-list-2" role="listbox">
+<!-- dropdown will be populated by javascript on page load -->
+</div>
+</div></div>
+</div>
+</div>
+<div class="navbar-persistent--mobile">
+<button aria-label="Search" class="btn search-button-field search-button__button pst-js-only" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Search">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span class="search-button__default-text">Search</span>
+<span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+</div>
+<button aria-label="On this page" class="pst-navbar-icon sidebar-toggle secondary-toggle">
+<span class="fa-solid fa-outdent"></span>
+</button>
+</div>
+</header>
+<div class="bd-container">
+<div class="bd-container__inner bd-page-width">
+<dialog id="pst-primary-sidebar-modal"></dialog>
+<div class="bd-sidebar-primary bd-sidebar hide-on-wide" id="pst-primary-sidebar">
+<div class="sidebar-header-items sidebar-primary__section">
+<div class="sidebar-header-items__center">
+<div class="navbar-item">
+<nav>
+<ul class="bd-navbar-elements navbar-nav">
+<li class="nav-item">
+<a class="nav-link nav-internal" href="tutorials.html">
+    Tutorials
+  </a>
+</li>
+<li class="nav-item">
+<a class="nav-link nav-internal" href="how_tos.html">
+    How-To Guides
+  </a>
+</li>
+<li class="nav-item">
+<a class="nav-link nav-internal" href="explanation.html">
+    Explanation
+  </a>
+</li>
+<li class="nav-item">
+<a class="nav-link nav-internal" href="api_reference.html">
+    Reference
+  </a>
+</li>
+<li class="nav-item">
+<a class="nav-link nav-internal" href="glossary.html">
+    Glossary
+  </a>
+</li>
+<li class="nav-item">
+<a class="nav-link nav-internal" href="changes.html">
+    Changelog
+  </a>
+</li>
+</ul>
+</nav></div>
+</div>
+<div class="sidebar-header-items__end">
+<div class="navbar-item"><ul aria-label="Icon Links" class="navbar-icon-links">
+<li class="nav-item">
+<a class="nav-link pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" href="https://github.com/mit-ll-ai-technology/maite" rel="noopener" target="_blank" title="GitHub"><i aria-hidden="true" class="fa-brands fa-github fa-lg"></i>
+<span class="sr-only">GitHub</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" href="https://pypi.org/project/maite/" rel="noopener" target="_blank" title="PyPI"><i aria-hidden="true" class="fa-custom fa-pypi fa-lg"></i>
+<span class="sr-only">PyPI</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link pst-navbar-icon" data-bs-placement="bottom" data-bs-toggle="tooltip" href="https://anaconda.org/conda-forge/maite" rel="noopener" target="_blank" title="Anaconda"><i aria-hidden="true" class="fa-custom fa-anaconda fa-lg"></i>
+<span class="sr-only">Anaconda</span></a>
+</li>
+</ul></div>
+<div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+<button aria-controls="pst-version-switcher-list-3" aria-haspopup="listbox" aria-label="Version switcher list" class="version-switcher__button btn btn-sm dropdown-toggle" data-bs-toggle="dropdown" id="pst-version-switcher-button-3" type="button">
+    Choose version  <!-- this text may get changed later by javascript -->
+<span class="caret"></span>
+</button>
+<div aria-labelledby="pst-version-switcher-button-3" class="version-switcher__menu dropdown-menu list-group-flush py-0" id="pst-version-switcher-list-3" role="listbox">
+<!-- dropdown will be populated by javascript on page load -->
+</div>
+</div></div>
+</div>
+</div>
+<div class="sidebar-primary-items__end sidebar-primary__section">
+<div class="sidebar-primary-item">
+<div class="flat" data-ea-manual="true" data-ea-publisher="readthedocs" data-ea-type="readthedocs-sidebar" id="ethical-ad-placement">
+</div></div>
+</div>
+</div>
+<main class="bd-main" id="main-content" role="main">
+<div class="bd-content">
+<div class="bd-article-container">
+<div class="bd-header-article d-print-none"></div>
+<div id="searchbox"></div>
+<article class="bd-article">
+<section id="welcome-to-maite-s-documentation">
+<h1>Welcome to MAITE’s documentation!<a class="headerlink" href="#welcome-to-maite-s-documentation" title="Link to this heading">#</a></h1>
+<p>MAITE (Modular AI Test &amp; Evaluation) is a Python library that makes testing AI models more streamlined and reliable. MAITE defines standardized interfaces for key AI components (such as models, datasets, metrics, and augmentations) and provides high-level utilities (such as the evaluate and predict tasks) that work with any components that conform to the interfaces. This interoperability helps users create reusable components and workflows that rigorously assess the specific challenges their AI system might encounter when deployed. MAITE is being developed under the <a class="reference external" href="https://cdao.pages.jatic.net/public/">Joint AI T&amp;E Infrastructure Capability (JATIC)</a> program and provides the standardized interfaces that other JATIC capabilities adhere to such as image perturbations from <a class="reference external" href="https://github.com/Kitware/nrtk">NRTK</a>, dataset analysis tools from <a class="reference external" href="https://github.com/aria-ml/dataeval">DataEval</a>, dataset and model implementations from <a class="reference external" href="https://github.com/openteams-ai/datamaite">DataMAITE</a> and <a class="reference external" href="https://github.com/openteams-ai/modelmaite">ModelMAITE</a>, and orchestration tools such as <a class="reference external" href="https://github.com/openteams-ai/checkmaite">CheckMAITE</a>.</p>
+<section id="why-maite">
+<h2>Why MAITE?<a class="headerlink" href="#why-maite" title="Link to this heading">#</a></h2>
+<p>AI is powering advances in many different domains such as computer vision, natural language, and autonomous systems. Although AI systems (using deep neural networks) often surpass human-level performance, they are often vulnerable to both naturally arising challenges and malicious attacks. For example, they can fail when the environment changes (e.g., when new objects are sensed under different lighting conditions) or when inputs are corrupted by noise. They are also susceptible to small, carefully crafted input modifications designed to confuse AI models while remaining imperceptible to humans (known as digital “adversarial examples”) as well as their physical world analogues. Moreover, the confidence scores reported by AI systems along with their predictions can be poorly calibrated, leading to issues with user trust. Thus, it is critical to understand and mitigate any vulnerabilities or limitations affecting an AI model so that it can be trusted to perform as expected when deployed.</p>
+<p>The landscape of open-source AI test and evaluation (T&amp;E) tools is expansive and constantly growing–not only in terms of the variety of components available (models, datasets, augmentations, and metrics), but also in terms of library authors, frameworks (e.g., PyTorch, TensorFlow, JAX), modalities (e.g., images, sound, text, internet traffic), subproblems (e.g., image classification, object detection, text classification), and applications (e.g., vehicle identification, network activity classification, facial recognition). However, separately developed software tools that work on the same problem rarely work seamlessly together, creating the need for ad-hoc compatibility shims that can be time consuming and fragile. This is the problem that the MAITE library is trying to solve within the diverse ecosystem of T&amp;E libraries.</p>
+</section>
+<section id="test-evaluation-tasks">
+<h2>Test &amp; Evaluation Tasks<a class="headerlink" href="#test-evaluation-tasks" title="Link to this heading">#</a></h2>
+<p>MAITE’s protocols and high-level T&amp;E utilities such as <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> and <code class="docutils literal notranslate"><span class="pre">predict</span></code> allows users to execute T&amp;E tasks such as:</p>
+<ul class="simple">
+<li><p>Evaluating the performance of a model on a (clean) dataset</p></li>
+<li><p>Evaluating the performance of a model on a synthetically perturbed dataset</p></li>
+<li><p>Evaluating the performance of a model with respect to increasing levels of perturbation severity</p></li>
+<li><p>Getting the predictions of a model on a (clean) dataset</p></li>
+<li><p>Getting the predictions of a model on a synthetically perturbed dataset</p></li>
+</ul>
+<p>Additional T&amp;E tasks are enabled by the broader JATIC ecosystem, e.g., model analysis/explainability (e.g., saliency maps) with XAITK and dataset analysis (e.g., outlier detection) with DataEval.</p>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
+<p>MAITE is architecture independent and has been tested on Linux and macOS systems. There are no
+inherent requirements related to memory, GPUs, or internet connectivity. However, models and/or
+datasets being used with MAITE may have their own requirements. For example, a MAITE-compliant
+model wrapper backed by a model hosted online would require internet access, and a dataset that
+loads all data points into memory would require a certain amount of RAM.</p>
+<p>To install the current version the Python Package Index (PyPI), run:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">maite</span>
+</pre></div>
+</div>
+<p>To install the current version from conda-forge, run:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span> <span class="n">maite</span>
+</pre></div>
+</div>
+<p>To install from source, run:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">mit</span><span class="o">-</span><span class="n">ll</span><span class="o">-</span><span class="n">ai</span><span class="o">-</span><span class="n">technology</span><span class="o">/</span><span class="n">maite</span>
+<span class="n">cd</span> <span class="n">maite</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="o">.</span>
+</pre></div>
+</div>
+</section>
+<section id="evaluation-example">
+<h2>Evaluation Example<a class="headerlink" href="#evaluation-example" title="Link to this heading">#</a></h2>
+<p>We illustrate MAITE protocols and the <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> task with a toy image classification example, but the same pattern applies to any AI problem.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/index.html#module-numpy" title="numpy"><span class="nn">numpy</span></a><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://numpy.org/doc/stable/reference/typing.html#module-numpy.typing" title="numpy.typing"><span class="nn">numpy.typing</span></a><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+<span class="kn">from</span><span class="w"> </span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/library/collections.abc.html#module-collections.abc" title="collections.abc"><span class="nn">collections.abc</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="collections.abc.Sequence"><span class="n">Sequence</span></a>
+<span class="kn">from</span><span class="w"> </span><span class="nn">maite.protocols</span><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="generated/maite.protocols.ArrayLike.html#maite.protocols.ArrayLike" title="maite.protocols.ArrayLike"><span class="n">ArrayLike</span></a><span class="p">,</span> <span class="n">DatasetMetadata</span><span class="p">,</span> <a class="sphinx-codeautolink-a" href="generated/maite.protocols.object_detection.DatumMetadata.html#maite.protocols.object_detection.DatumMetadata" title="maite._internals.protocols.generic.DatumMetadata"><span class="n">DatumMetadata</span></a><span class="p">,</span> <span class="n">MetricMetadata</span><span class="p">,</span> <span class="n">ModelMetadata</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">maite.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">image_classification</span> <span class="k">as</span> <span class="n">ic</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">maite.tasks</span><span class="w"> </span><span class="kn">import</span> <a class="sphinx-codeautolink-a" href="api/generated/maite.tasks.evaluate.html#maite.tasks.evaluate" title="maite.tasks.evaluate"><span class="n">evaluate</span></a>
+</pre></div>
+</div>
+<p>We set up a tiny three-class problem in which the class of an image is the index of its brightest channel.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_image</span><span class="p">(</span><span class="n">bright_channel</span><span class="p">:</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="nb">int</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">:</span>
+   <span class="n">img</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="mf">0.1</span><span class="p">)</span>
+   <span class="n">img</span><span class="p">[</span><span class="n">bright_channel</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.9</span>
+   <span class="k">return</span> <span class="n">img</span>
+
+<span class="n">images</span> <span class="o">=</span> <span class="p">[</span><span class="n">make_image</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]</span>
+<span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]]</span>  <span class="c1"># note: last image is mislabeled</span>
+</pre></div>
+</div>
+<p>We create a Model that predicts the brightest-channel class for each image in a batch, returning a prediction vector per image.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ChannelClassifier</span><span class="p">:</span>
+   <span class="n">metadata</span><span class="p">:</span> <span class="n">ModelMetadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"ChannelClassifier"</span><span class="p">}</span>
+   <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ArrayLike</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">]:</span>
+      <span class="n">preds</span> <span class="o">=</span> <span class="p">[]</span>
+      <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">:</span>
+            <span class="bp">cls</span> <span class="o">=</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="nb">int</span></a><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">argmax</span><span class="p">())</span>
+            <span class="n">preds</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)[</span><span class="bp">cls</span><span class="p">])</span>
+      <span class="k">return</span> <span class="n">preds</span>
+</pre></div>
+</div>
+<p>We define a Metric that accumulates predictions and targets across batches and computes accuracy on compute.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Accuracy</span><span class="p">:</span>
+   <span class="n">metadata</span><span class="p">:</span> <span class="n">MetricMetadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"accuracy"</span><span class="p">}</span>
+   <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_correct</span> <span class="o">=</span> <span class="mi">0</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_total</span> <span class="o">=</span> <span class="mi">0</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span>
+      <span class="bp">self</span><span class="p">,</span>
+      <span class="n">preds</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ArrayLike</span><span class="p">],</span>
+      <span class="n">targets</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ArrayLike</span><span class="p">],</span>
+      <span class="n">metadata</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">DatumMetadata</span><span class="p">],</span>
+   <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+      <span class="n">pred_classes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">preds</span><span class="p">])</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+      <span class="n">true_classes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">])</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_correct</span> <span class="o">+=</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="nb">int</span></a><span class="p">((</span><span class="n">pred_classes</span> <span class="o">==</span> <span class="n">true_classes</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">_total</span> <span class="o">+=</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#len" title="len"><span class="nb">len</span></a><span class="p">(</span><span class="n">pred_classes</span><span class="p">)</span>
+   <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="nb">dict</span></a><span class="p">[</span><a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="nb">str</span></a><span class="p">,</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="nb">float</span></a><span class="p">]:</span>
+      <span class="k">return</span> <span class="p">{</span><span class="s2">"accuracy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_correct</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_total</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>We create a Dataset that returns an (input, target, metadata) 3-tuple per index.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ImageDataset</span><span class="p">:</span>
+   <span class="n">metadata</span><span class="p">:</span> <span class="n">DatasetMetadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"example_dataset"</span><span class="p">}</span>
+   <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">images</span><span class="p">:</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="nb">list</span></a><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">],</span> <span class="n">targets</span><span class="p">:</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="nb">list</span></a><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">images</span> <span class="o">=</span> <span class="n">images</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">targets</span> <span class="o">=</span> <span class="n">targets</span>
+   <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="nb">int</span></a><span class="p">:</span>
+      <span class="k">return</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#len" title="len"><span class="nb">len</span></a><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">images</span><span class="p">)</span>
+   <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="nb">int</span></a><span class="p">)</span> <span class="o">-&gt;</span> <a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="tuple"><span class="nb">tuple</span></a><span class="p">[</span><span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">,</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">,</span> <span class="n">DatumMetadata</span><span class="p">]:</span>
+      <span class="n">md</span><span class="p">:</span> <span class="n">DatumMetadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="n">i</span><span class="p">}</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">md</span>
+</pre></div>
+</div>
+<p>We typehint each instance against its protocol so a static type checker can verify compliance, then run <code class="docutils literal notranslate"><span class="pre">evaluate</span></code>. Passing a dataset (rather than a dataloader) lets <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> build batches of <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> internally.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="p">:</span> <span class="n">ic</span><span class="o">.</span><span class="n">Model</span> <span class="o">=</span> <span class="n">ChannelClassifier</span><span class="p">()</span>
+<span class="n">metric</span><span class="p">:</span> <span class="n">ic</span><span class="o">.</span><span class="n">Metric</span> <span class="o">=</span> <span class="n">Accuracy</span><span class="p">()</span>
+<span class="n">dataset</span><span class="p">:</span> <span class="n">ic</span><span class="o">.</span><span class="n">Dataset</span> <span class="o">=</span> <span class="n">ImageDataset</span><span class="p">(</span><span class="n">images</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
+<span class="n">metric_results</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span>
+   <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+   <span class="n">metric</span><span class="o">=</span><span class="n">metric</span><span class="p">,</span>
+   <span class="n">dataset</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span>
+   <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span>
+
+<a class="sphinx-codeautolink-a" href="https://docs.python.org/3/builtins/functions.html#print" title="print"><span class="nb">print</span></a><span class="p">(</span><span class="n">metric_results</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Three of the four images are classified in agreement with their (possibly noisy) targets, so the output is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">'accuracy'</span><span class="p">:</span> <span class="mf">0.75</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="learning-about-maite">
+<h2>Learning about MAITE<a class="headerlink" href="#learning-about-maite" title="Link to this heading">#</a></h2>
+<p>Our docs are divided into four sections: Tutorials, How-Tos, Explanations, and
+Reference.</p>
+<p>If you want to get a bird’s-eye view of what MAITE is all about, check out our
+<strong>Tutorials</strong>. For folks who have already used the MAITE library, our <strong>How-Tos</strong> and
+<strong>Reference</strong> materials can help acquaint you with the unique capabilities that are
+offered by MAITE. Finally, <strong>Explanations</strong> provide readers with taxonomies,
+design principles, recommendations, and other articles that will enrich their
+understanding of the MAITE library.</p>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/hf_image_classification.html">Hugging Face Image Classification Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/torchvision_object_detection.html">Torchvision Object Detection Example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="how_tos.html">How-To Guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="how_to/static_typing.html">Enable Static Type Checking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/wrap_image_classification_dataset.html">Wrap an Image Classification Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/wrap_image_classification_model.html">Wrap an Image Classification Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/wrap_object_detection_dataset.html">Wrap an Object Detection Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/wrap_object_detection_model.html">Wrap an Object Detection Model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="explanation.html">Explanation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="explanation/protocol_overview.html">Overview of MAITE Protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="explanation/type_hints_for_API_design.html">A Primer on Python Typing: Relevant Language Features, Methods, and Tools for the T&amp;E Framework</a></li>
+<li class="toctree-l2"><a class="reference internal" href="explanation/maite_vision.html">Vision for Interoperability in AI Test and Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="explanation/maite_architecture.html">MAITE Layered Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="explanation/maite_users.html">MAITE User Types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api_reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#maite-api">MAITE API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="glossary.html#core-maite-terms">Core MAITE Terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="glossary.html#typing-concepts">Typing Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="glossary.html#ecosystem-and-general-terms">Ecosystem and General Terms</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changes.html">Changelog</a></li>
+</ul>
+</div>
+</section>
+<section id="indices-and-tables">
+<h2>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
+<section id="disclaimer">
+<h2>Disclaimer<a class="headerlink" href="#disclaimer" title="Link to this heading">#</a></h2>
+<p>DISTRIBUTION STATEMENT A. Approved for public release. Distribution is unlimited.</p>
+<p>© 2024-2026 MASSACHUSETTS INSTITUTE OF TECHNOLOGY</p>
+<ul class="simple">
+<li><p>Subject to FAR 52.227-11 – Patent Rights – Ownership by the Contractor (May 2014)</p></li>
+<li><p>SPDX-License-Identifier: MIT</p></li>
+</ul>
+<p>This material is based upon work supported by the Chief Digital and Artificial Intelligence Office and the Under Secretary of Defense for Research and Engineering under Air Force Contract No. FA8702-15-D-0001. The views, findings, conclusions, and recommendations contained herein are those of the author(s) and should not be interpreted as necessarily representing the official policies or endorsements, either expressed or implied, of the U.S. Government.</p>
+<p>The software/firmware is provided to you on an As-Is basis.</p>
+</section>
+</section>
+</article>
+<footer class="prev-next-footer d-print-none">
+<div class="prev-next-area">
+<a class="right-next" href="tutorials.html" title="next page">
+<div class="prev-next-info">
+<p class="prev-next-subtitle">next</p>
+<p class="prev-next-title">Tutorials</p>
+</div>
+<i class="fa-solid fa-angle-right"></i>
+</a>
+</div>
+</footer>
+</div>
+<dialog id="pst-secondary-sidebar-modal"></dialog>
+<div class="bd-sidebar-secondary bd-toc" id="pst-secondary-sidebar"><div class="sidebar-secondary-items sidebar-secondary__inner">
+<div class="sidebar-secondary-item">
+<div class="page-toc tocsection onthispage" id="pst-page-navigation-heading-2">
+<i class="fa-solid fa-list"></i> On this page
+  </div>
+<nav aria-labelledby="pst-page-navigation-heading-2" class="bd-toc-nav page-toc">
+<ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-maite">Why MAITE?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-evaluation-tasks">Test &amp; Evaluation Tasks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluation-example">Evaluation Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-about-maite">Learning about MAITE</a><ul class="nav section-nav flex-column">
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indices-and-tables">Indices and tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#disclaimer">Disclaimer</a></li>
+</ul>
+</nav></div>
+<div class="sidebar-secondary-item">
+<div aria-label="source link" role="note">
+<h3>This Page</h3>
+<ul class="this-page-menu">
+<li><a href="_sources/index.rst.txt" rel="nofollow">Show Source</a></li>
+</ul>
+</div></div>
+</div></div>
+</div>
+<footer class="bd-footer-content">
+</footer>
+</main>
+</div>
+</div>
+<!-- Scripts loaded after <body> so the DOM is not blocked -->
+<script defer="" src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer="" src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+<footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+<div class="footer-items__start">
+<div class="footer-item">
+<p class="copyright">
+    
+      © Copyright 2024 Massachusetts Institute of Technology.
+      <br/>
+</p>
+</div>
+<div class="footer-item">
+<p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+</p>
+</div>
+</div>
+<div class="footer-items__end">
+<div class="footer-item">
+<p class="theme-version">
+<!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>
