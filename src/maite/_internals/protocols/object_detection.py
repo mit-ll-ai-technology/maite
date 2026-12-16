@@ -84,80 +84,74 @@ Datum: TypeAlias = tuple[InputType, TargetType, DatumMetadataType]
 
 class Dataset(gen.Dataset[InputType, TargetType, DatumMetadataType], Protocol):
     """
-    A dataset protocol for object detection AI problem providing datum-level data
-    access.
-
-    Implementers must provide index lookup (via `__getitem__(ind: int)` method) and
-    support `len` (via `__len__()` method). Data elements looked up this way correspond
-    to individual examples (as opposed to batches).
-
-    Indexing into or iterating over the an object detection dataset returns a `tuple` of
-    types `Image`, `ObjectDetectionTarget`, and `DatumMetadata`. These
-    correspond to the model input type, model target type, and datum-level metadata,
-    respectively. The model input (`Image`) is expected to follow (C, H, W) shape semantics.
+    A dataset protocol for the object detection AI problem, providing
+    datum-level data access.
 
     Methods
     -------
 
-    __getitem__(ind: int) -> tuple[Image, ObjectDetectionTarget, DatumMetadata]
-        Provide mapping-style access to dataset elements. Returned tuple elements
-        correspond to model input type, model target type, and datum-specific metadata,
-        respectively.
+    __getitem__(ind: int) -> tuple[Image, ObjectDetectionTarget,
+    DatumMetadata]
+        Retrieve an item from the dataset at a given index. The returned
+        tuple contains a model input datum with shape `(C, H, W)`; a
+        model target datum; and datum-specific metadata.
 
     __len__() -> int
-        Return the number of data elements in the dataset.
+        Return the number of items in the dataset.
 
     Attributes
     ----------
 
     metadata : DatasetMetadata
-        A typed dictionary containing at least an 'id' field of type str
+        A typed dictionary with information about the dataset. An 'id'
+        key, which maps to a value of type `str`, is required.
 
     Examples
     --------
 
-    We generate a dummy set of data and use it with a class that implements the
-    lightweight dataset protocol:
+    We generate a dummy set of data and use it with a class that
+    implements the lightweight dataset protocol:
 
     >>> import numpy as np
     >>> from dataclasses import dataclass
-    >>> from maite.protocols import DatumMetadata, DatasetMetadata, object_detection as od
-    >>> from typing import Generator
+    >>> from maite.protocols import DatasetMetadata, DatumMetadata, object_detection as od
+    >>> rng = np.random.default_rng(0)
 
-    We will generate 12 images with random data, each having 3 color channels and a
-    height and width of 10 pixels.
+    For the input data, we will generate 4 images, each having 8-bit
+    pixels in 3 color channels, with a height of 24 pixels and a width
+    of 32 pixels.
 
-    >>> N_DATUM = 12
-    >>> C, H, W = 3, 10, 10
-    >>> images: list[np.ndarray] = list(np.random.rand(N_DATUM, C, H, W))
+    >>> NUM_IMAGES = 4
+    >>> C, H, W = 3, 24, 32
 
-    Each image may have zero, one, or two detections, which will be chosen at random.
-    Each detection will have a randomly-drawn bounding box (with a minimum and maximum
-    size in each dimension) and a label chosen randomly from 2 classes. The bounding
-    box coordinates and labels are the "annotations" for the image.
+    >>> images = list(rng.integers(0, 256, (NUM_IMAGES, C, H, W), np.uint8))
 
-    >>> MAX_DETECTIONS = 2
-    >>> MIN_BOX_SIZE, MAX_BOX_SIZE = 2, 4
-    >>> N_CLASSES = 2
-    >>> def generate_random_annotations() -> Generator[np.ndarray]:
-    ...     for _ in range(N_DATUM):
-    ...         n_detections = np.random.choice(MAX_DETECTIONS + 1)
-    ...         box_sizes = np.random.randint(MIN_BOX_SIZE, MAX_BOX_SIZE, (n_detections, 2))
-    ...         box_tl_coords = np.random.randint(0, np.array([W, H]) - box_sizes)
-    ...         box_br_coords = box_tl_coords + box_sizes
-    ...         labels = np.random.choice(N_CLASSES, (n_detections, 1))
-    ...         yield np.hstack([box_tl_coords, box_br_coords, labels])
-    >>> annotations: list[np.ndarray] = list(generate_random_annotations())
+    For the target data, each image will have two objects. Each object
+    will have a randomly-drawn bounding box (with lower and upper bounds
+    on the width and height), as well as a label chosen at random from 7
+    classes and a score.
 
-    Each image has a randomly-chosen hour of day that it was taken. The datum-specific
-    metadata class is extended to include the hour of day (along with the unique id).
+    >>> NUM_OBJECTS = 2
+    >>> LOWER_BOX_SIZE, UPPER_BOX_SIZE = 6, 12
+    >>> CLASSES = ("ant", "book", "cat", "duck", "elephant", "fish", "goat")
 
-    >>> hours_of_day: list[int] = list(np.random.choice(24, N_DATUM))
-    >>> class MyDatumMetadata(DatumMetadata):
-    ...     hour_of_day: int
+    >>> box_sizes = rng.integers(LOWER_BOX_SIZE, UPPER_BOX_SIZE, (NUM_IMAGES, NUM_OBJECTS, 2))
+    >>> box_bottom_rights = rng.integers(box_sizes, np.array([W, H]))
+    >>> box_top_lefts = box_bottom_rights - box_sizes
 
-    An object detection target class defines the bounding boxes, labels, and scores
-    for each detection in an image.
+    >>> boxes = np.concatenate([box_top_lefts, box_bottom_rights], axis=2)
+    >>> labels = rng.choice(len(CLASSES), (NUM_IMAGES, NUM_OBJECTS))
+    >>> scores = np.ones((NUM_IMAGES, NUM_OBJECTS))
+    >>> targets = list(zip(boxes, labels, scores))
+
+    For the datum metadata, we will randomly generate a location for
+    each image.
+
+    >>> longitudes = rng.uniform(-np.pi, np.pi, NUM_IMAGES)
+    >>> latitudes = np.arcsin(rng.uniform(-1, 1, NUM_IMAGES))
+    >>> locations = list(np.degrees(np.column_stack((latitudes, longitudes))))
+
+    Next, we will define the classes that are used to return data.
 
     >>> @dataclass
     ... class MyObjectDetectionTarget:
@@ -165,51 +159,48 @@ class Dataset(gen.Dataset[InputType, TargetType, DatumMetadataType], Protocol):
     ...     labels: np.ndarray
     ...     scores: np.ndarray
 
-    Now we can construct a compliant dataset with a simple wrapper that fetches individual
-    data points, where a data point is a single image, ground truth detection(s), and
-    metadata.
+    >>> class MyDatumMetadata(DatumMetadata):
+    ...     latitude: float
+    ...     longitude: float
 
-    >>> class ImageDataset:
-    ...     # Set up required dataset-level metadata
+    Now we will define a dataset class that can retrieve items from the
+    lists we randomly generated in order to return a datum.
+
+    >>> class MyDataset:
     ...     metadata: DatasetMetadata = {
-    ...         "id": "Dummy Dataset",
-    ...         "index2label": {i: f"class_name_{i}" for i in range(N_CLASSES)},
+    ...         "id": "dummy_images",
+    ...         "index2label": dict(enumerate(CLASSES)),
     ...     }
     ...
-    ...     def __init__(self, images: list[np.ndarray], annotations: list[np.ndarray], hours_of_day: list[int]):
+    ...     def __init__(
+    ...         self, images: list[np.ndarray], targets: list[tuple[np.ndarray, ...]], locations: list[np.ndarray]
+    ...     ):
     ...         self.images = images
-    ...         self.annotations = annotations
-    ...         self.hours_of_day = hours_of_day
+    ...         self.targets = targets
+    ...         self.locations = locations
     ...
     ...     def __len__(self) -> int:
     ...         return len(self.images)
     ...
-    ...     def __getitem__(self, index: int) -> tuple[np.ndarray, MyObjectDetectionTarget, MyDatumMetadata]:
-    ...         if index < 0 or index >= len(self):
-    ...             raise IndexError(f"Index {index} is out of range for the dataset, which has length {len(self)}.")
-    ...         image, annotations, hour_of_day = self.images[index], self.annotations[index], self.hours_of_day[index]
-    ...         # Structure ground truth target
-    ...         boxes, labels = np.hsplit(annotations, [-1])
-    ...         scores = np.ones_like(labels)
-    ...         od_target = MyObjectDetectionTarget(boxes, labels, scores)
-    ...         # Structure datum-level metadata
-    ...         datum_metadata: MyDatumMetadata = {
-    ...             "id": str(index),
-    ...             "hour_of_day": hour_of_day,
-    ...         }
-    ...         return image, od_target, datum_metadata
+    ...     def __getitem__(self, ind: int) -> tuple[np.ndarray, MyObjectDetectionTarget, MyDatumMetadata]:
+    ...         if ind < 0 or ind >= len(self):
+    ...             raise IndexError
+    ...
+    ...         boxes, labels, scores = self.targets[ind]
+    ...         target = MyObjectDetectionTarget(boxes, labels, scores)
+    ...
+    ...         latitude, longitude = self.locations[ind]
+    ...         datum_metadata = MyDatumMetadata(id=ind, latitude=latitude, longitude=longitude)
+    ...
+    ...         return self.images[ind], target, datum_metadata
 
-    We can instantiate this class and type hint it as an object_detection.Dataset. By
-    using type hinting, we permit a static typechecker to verify protocol compliance.
+    We instantiate this class and inspect the metadata of the items in
+    the dataset.
 
-    >>> maite_od_dataset: od.Dataset = ImageDataset(images, annotations, hours_of_day)
-    >>> print(len(maite_od_dataset))
-    12
+    >>> dataset: od.Dataset = MyDataset(images, targets, locations)
+    >>> print([metadata["id"] for _, _, metadata in dataset])
+    [0, 1, 2, 3]
 
-    Note that when writing a Dataset implementer, return types may be narrower than the
-    return types promised by the protocol (np.ndarray is a subtype of ArrayLike), but
-    the argument types must be at least as general as the argument types promised by the
-    protocol.
     """
 
 
