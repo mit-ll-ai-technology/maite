@@ -254,25 +254,18 @@ class FieldwiseDataset(
 
 class DataLoader(gen.DataLoader[InputType, TargetType, DatumMetadataType], Protocol):
     """
-    A dataloader protocol for the image classification AI problem providing
-    batch-level data access.
-
-    Implementers must provide an iterable object (returning an iterator via the
-    `__iter__` method) that yields tuples containing batches of data. These tuples
-    contain types `Sequence[Image]` (elements of shape `(C, H, W)`),
-    `Sequence[ImgClassification]` (elements shape `(Cl, )`), and `Sequence[DatumMetadata]`,
-    which correspond to model input batch, model target type batch, and a datum metadata batch.
-
-    Note: Unlike Dataset, this protocol does not require indexing support, only iterating.
+    A dataloader protocol for the image classification AI problem,
+    providing batch-level data access.
 
     Methods
     -------
 
-    __iter__ -> Iterator[tuple[Sequence[Image], Sequence[ImgClassification], Sequence[DatumMetadata]]]
-        Return an iterator over batches of data, where each batch contains a tuple of
-        of model input batch (as `Sequence[Image]`), model target batch (as
-        `Sequence[ImgClassification]`), and batched datum-level metadata
-        (as `Sequence[DatumMetadata]`), respectively.
+    __iter__ -> Iterator[tuple[Sequence[Image],
+    Sequence[ImgClassification], Sequence[DatumMetadata]]]
+        Iterate over batches of data. The iterator returns each batch as
+        a tuple, containing a sequence of model input data with shape
+        `(C, H, W)`; a sequence of model target data with shape `(Cl,)`;
+        and a sequence of data-specific metadata.
 
     Examples
     --------
