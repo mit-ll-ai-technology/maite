@@ -182,75 +182,86 @@ class FieldwiseDataset(
 
     Examples
     --------
-    We create a dummy set of data and use it to create a class that implements
-    the dataset protocol:
+
+    We create a dummy set of data and use it to create a class that
+    implements the dataset protocol:
 
     >>> import numpy as np
-    >>> from typing import Any
-    >>> from typing_extensions import TypedDict
-    >>> from maite.protocols import ArrayLike, DatasetMetadata, DatumMetadata
+    >>> from maite.protocols import DatasetMetadata, DatumMetadata, image_classification as ic
+    >>> rng = np.random.default_rng(0)
 
-    Assume we have 5 classes, 12 datapoints, and 12 target labels:
+    For the input data, we will generate 4 images, each having 8-bit
+    pixels in 3 color channels, with a height of 24 pixels and a width
+    of 32 pixels.
 
-    >>> N_CLASSES: int = 5
-    >>> N_DATUM: int = 12
-    >>> images: np.ndarray = np.random.rand(N_DATUM, 3, 32, 16)
-    >>> targets: np.ndarray = np.eye(N_CLASSES)[np.random.choice(N_CLASSES, N_DATUM)]
+    >>> NUM_IMAGES = 4
+    >>> C, H, W = 3, 24, 32
 
-    We want each datapoint's metadata to have a unique integer 'id' field and a
-    floating-point 'hour_of_day' field, so we subclass the `DatumMetadata` TypedDict:
+    >>> images = list(rng.integers(0, 256, (NUM_IMAGES, C, H, W), np.uint8))
+
+    For the target data, we will assign a one-hot label to each image,
+    chosen at random from 7 classes.
+
+    >>> CLASSES = ("ant", "book", "cat", "duck", "elephant", "fish", "goat")
+
+    >>> labels = rng.choice(len(CLASSES), NUM_IMAGES)
+    >>> labels_onehot = list(np.eye(len(CLASSES))[labels])
+
+    For the datum metadata, we will randomly generate a location for
+    each image.
+
+    >>> longitudes = rng.uniform(-np.pi, np.pi, NUM_IMAGES)
+    >>> latitudes = np.arcsin(rng.uniform(-1, 1, NUM_IMAGES))
+    >>> locations = list(np.degrees(np.column_stack((latitudes, longitudes))))
+
+    Next, we will define the class for the datum metadata.
 
     >>> class MyDatumMetadata(DatumMetadata):
-    ...     hour_of_day: float
-    >>> datum_metadata: list[MyDatumMetadata] = [
-    ...     MyDatumMetadata(id=i, hour_of_day=np.random.rand() * 24) for i in range(N_DATUM)
-    ... ]
+    ...     latitude: float
+    ...     longitude: float
 
-    Constructing a compliant dataset just involves a simple wrapper that fetches
-    individual datapoints, where a datapoint is a single image, target, metadata 3-tuple.
+    Now we will define a dataset class that can retrieve items from the
+    lists we randomly generated in order to return a datum.
 
-    >>> class ImageDataset:
-    ...     def __init__(
-    ...         self,
-    ...         dataset_name: str,
-    ...         index2label: dict[int, str],
-    ...         images: np.ndarray,
-    ...         targets: np.ndarray,
-    ...         datum_metadata: list[MyDatumMetadata],
-    ...     ):
+    >>> class MyFieldwiseDataset:
+    ...     metadata: DatasetMetadata = {
+    ...         "id": "dummy_images",
+    ...         "index2label": dict(enumerate(CLASSES)),
+    ...     }
+    ...
+    ...     def __init__(self, images: list[np.ndarray], labels_onehot: list[np.ndarray], locations: list[np.ndarray]):
     ...         self.images = images
-    ...         self.targets = targets
-    ...         self.metadata = DatasetMetadata({"id": dataset_name, "index2label": index2label})
-    ...         self._datum_metadata = datum_metadata
-    ...
-    ...     def get_input(self, index, /) -> np.ndarray:
-    ...         return self.images[index]
-    ...
-    ...     def get_target(self, index, /) -> np.ndarray:
-    ...         return self.targets[index]
-    ...
-    ...     def get_metadata(self, index, /) -> MyDatumMetadata:
-    ...         return self._datum_metadata[index]
+    ...         self.labels_onehot = labels_onehot
+    ...         self.locations = locations
     ...
     ...     def __len__(self) -> int:
-    ...         return len(images)
+    ...         return len(self.images)
     ...
     ...     def __getitem__(self, ind: int) -> tuple[np.ndarray, np.ndarray, MyDatumMetadata]:
-    ...         return self.images[ind], self.targets[ind], self._datum_metadata[ind]
+    ...         return self.get_input(ind), self.get_target(ind), self.get_metadata(ind)
+    ...
+    ...     def get_input(self, ind: int, /) -> np.ndarray:
+    ...         if ind < 0 or ind >= len(self):
+    ...             raise IndexError
+    ...         return self.images[ind]
+    ...
+    ...     def get_target(self, ind: int, /) -> np.ndarray:
+    ...         if ind < 0 or ind >= len(self):
+    ...             raise IndexError
+    ...         return self.labels_onehot[ind]
+    ...
+    ...     def get_metadata(self, ind: int, /) -> MyDatumMetadata:
+    ...         if ind < 0 or ind >= len(self):
+    ...             raise IndexError
+    ...         latitude, longitude = self.locations[ind]
+    ...         return MyDatumMetadata(id=ind, latitude=latitude, longitude=longitude)
 
-    We can instantiate this class and typehint it as an image_classification.Dataset.
-    By using typehinting, we permit a static typechecker to verify protocol compliance.
+    We instantiate this class and inspect the metadata of the items in
+    the dataset.
 
-    >>> from maite.protocols import image_classification as ic
-    >>> dataset: ic.FieldwiseDataset = ImageDataset(
-    ...     "a_dataset",
-    ...     {i: f"class_name_{i}" for i in range(N_CLASSES)},
-    ...     images,
-    ...     targets,
-    ...     datum_metadata,
-    ... )
-    >>> print(len(dataset))
-    12
+    >>> dataset: ic.FieldwiseDataset = MyFieldwiseDataset(images, labels_onehot, locations)
+    >>> print([metadata["id"] for _, _, metadata in dataset])
+    [0, 1, 2, 3]
 
     """
 

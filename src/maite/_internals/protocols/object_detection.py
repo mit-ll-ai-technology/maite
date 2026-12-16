@@ -239,48 +239,49 @@ class FieldwiseDataset(
     Examples
     --------
 
-    We generate a dummy set of data and use it with a class that implements the
-    dataset protocol:
+    We generate a dummy set of data and use it with a class that
+    implements the dataset protocol:
 
     >>> import numpy as np
     >>> from dataclasses import dataclass
-    >>> from maite.protocols import DatumMetadata, DatasetMetadata, object_detection as od
-    >>> from typing import Generator
+    >>> from maite.protocols import DatasetMetadata, DatumMetadata, object_detection as od
+    >>> rng = np.random.default_rng(0)
 
-    We will generate 12 images with random data, each having 3 color channels and a
-    height and width of 10 pixels.
+    For the input data, we will generate 4 images, each having 8-bit
+    pixels in 3 color channels, with a height of 24 pixels and a width
+    of 32 pixels.
 
-    >>> N_DATUM = 12
-    >>> C, H, W = 3, 10, 10
-    >>> images: list[np.ndarray] = list(np.random.rand(N_DATUM, C, H, W))
+    >>> NUM_IMAGES = 4
+    >>> C, H, W = 3, 24, 32
 
-    Each image may have zero, one, or two detections, which will be chosen at random.
-    Each detection will have a randomly-drawn bounding box (with a minimum and maximum
-    size in each dimension) and a label chosen randomly from 2 classes. The bounding
-    box coordinates and labels are the "annotations" for the image.
+    >>> images = list(rng.integers(0, 256, (NUM_IMAGES, C, H, W), np.uint8))
 
-    >>> MAX_DETECTIONS = 2
-    >>> MIN_BOX_SIZE, MAX_BOX_SIZE = 2, 4
-    >>> N_CLASSES = 2
-    >>> def generate_random_annotations() -> Generator[np.ndarray]:
-    ...     for _ in range(N_DATUM):
-    ...         n_detections = np.random.choice(MAX_DETECTIONS + 1)
-    ...         box_sizes = np.random.randint(MIN_BOX_SIZE, MAX_BOX_SIZE, (n_detections, 2))
-    ...         box_tl_coords = np.random.randint(0, np.array([W, H]) - box_sizes)
-    ...         box_br_coords = box_tl_coords + box_sizes
-    ...         labels = np.random.choice(N_CLASSES, (n_detections, 1))
-    ...         yield np.hstack([box_tl_coords, box_br_coords, labels])
-    >>> annotations: list[np.ndarray] = list(generate_random_annotations())
+    For the target data, each image will have two objects. Each object
+    will have a randomly-drawn bounding box (with lower and upper bounds
+    on the width and height), as well as a label chosen at random from 7
+    classes and a score.
 
-    Each image has a randomly-chosen hour of day that it was taken. The datum-specific
-    metadata class is extended to include the hour of day (along with the unique id).
+    >>> NUM_OBJECTS = 2
+    >>> LOWER_BOX_SIZE, UPPER_BOX_SIZE = 6, 12
+    >>> CLASSES = ("ant", "book", "cat", "duck", "elephant", "fish", "goat")
 
-    >>> hours_of_day: list[int] = list(np.random.choice(24, N_DATUM))
-    >>> class MyDatumMetadata(DatumMetadata):
-    ...     hour_of_day: int
+    >>> box_sizes = rng.integers(LOWER_BOX_SIZE, UPPER_BOX_SIZE, (NUM_IMAGES, NUM_OBJECTS, 2))
+    >>> box_bottom_rights = rng.integers(box_sizes, np.array([W, H]))
+    >>> box_top_lefts = box_bottom_rights - box_sizes
 
-    An object detection target class defines the bounding boxes, labels, and scores
-    for each detection in an image.
+    >>> boxes = np.concatenate([box_top_lefts, box_bottom_rights], axis=2)
+    >>> labels = rng.choice(len(CLASSES), (NUM_IMAGES, NUM_OBJECTS))
+    >>> scores = np.ones((NUM_IMAGES, NUM_OBJECTS))
+    >>> targets = list(zip(boxes, labels, scores))
+
+    For the datum metadata, we will randomly generate a location for
+    each image.
+
+    >>> longitudes = rng.uniform(-np.pi, np.pi, NUM_IMAGES)
+    >>> latitudes = np.arcsin(rng.uniform(-1, 1, NUM_IMAGES))
+    >>> locations = list(np.degrees(np.column_stack((latitudes, longitudes))))
+
+    Next, we will define the classes that are used to return data.
 
     >>> @dataclass
     ... class MyObjectDetectionTarget:
@@ -288,50 +289,55 @@ class FieldwiseDataset(
     ...     labels: np.ndarray
     ...     scores: np.ndarray
 
-    Now we can construct a compliant dataset with a simple wrapper that fetches individual
-    data points, where a data point is a single image, ground truth detection(s), and
-    metadata.
+    >>> class MyDatumMetadata(DatumMetadata):
+    ...     latitude: float
+    ...     longitude: float
 
-    >>> class ExampleDataset:
-    ...     # Set up required dataset-level metadata
+    Now we will define a dataset class that can retrieve items from the
+    lists we randomly generated in order to return a datum.
+
+    >>> class MyFieldwiseDataset:
     ...     metadata: DatasetMetadata = {
-    ...         "id": "Dummy Dataset",
-    ...         "index2label": {i: f"class_{i}" for i in range(5)},
+    ...         "id": "dummy_images",
+    ...         "index2label": dict(enumerate(CLASSES)),
     ...     }
     ...
-    ...     def __init__(self, images: list[np.ndarray], annotations: list[np.ndarray], hours_of_day: list[int]):
+    ...     def __init__(
+    ...         self, images: list[np.ndarray], targets: list[tuple[np.ndarray, ...]], locations: list[np.ndarray]
+    ...     ):
     ...         self.images = images
-    ...         self.annotations = annotations
-    ...         self.hours_of_day = hours_of_day
+    ...         self.targets = targets
+    ...         self.locations = locations
     ...
     ...     def __len__(self) -> int:
     ...         return len(self.images)
     ...
-    ...     def __getitem__(self, index: int) -> tuple[np.ndarray, MyObjectDetectionTarget, MyDatumMetadata]:
-    ...         return self.get_input(index), self.get_target(index), self.get_metadata(index)
+    ...     def __getitem__(self, ind: int) -> tuple[np.ndarray, MyObjectDetectionTarget, MyDatumMetadata]:
+    ...         return self.get_input(ind), self.get_target(ind), self.get_metadata(ind)
     ...
-    ...     def get_input(self, index: int, /) -> np.ndarray:
-    ...         return self.images[index]
+    ...     def get_input(self, ind: int, /) -> np.ndarray:
+    ...         if ind < 0 or ind >= len(self):
+    ...             raise IndexError
+    ...         return self.images[ind]
     ...
-    ...     def get_target(self, index: int, /) -> MyObjectDetectionTarget:
-    ...         annotations = self.annotations[index]
-    ...         boxes, labels = np.hsplit(annotations, [-1])
-    ...         scores = np.ones_like(labels)
+    ...     def get_target(self, ind: int, /) -> MyObjectDetectionTarget:
+    ...         if ind < 0 or ind >= len(self):
+    ...             raise IndexError
+    ...         boxes, labels, scores = self.targets[ind]
     ...         return MyObjectDetectionTarget(boxes, labels, scores)
     ...
-    ...     def get_metadata(self, index: int, /) -> MyDatumMetadata:
-    ...         hour_of_day = self.hours_of_day[index]
-    ...         return {
-    ...             "id": str(index),
-    ...             "hour_of_day": hour_of_day,
-    ...         }
+    ...     def get_metadata(self, ind: int, /) -> MyDatumMetadata:
+    ...         if ind < 0 or ind >= len(self):
+    ...             raise IndexError
+    ...         latitude, longitude = self.locations[ind]
+    ...         return MyDatumMetadata(id=ind, latitude=latitude, longitude=longitude)
 
-    We can instantiate this class and type hint it as an object_detection.FieldwiseDataset.
-    By using type hinting, we permit a static typechecker to verify protocol compliance.
+    We instantiate this class and inspect the metadata of the items in
+    the dataset.
 
-    >>> maite_od_dataset: od.FieldwiseDataset = ExampleDataset(images, annotations, hours_of_day)
-    >>> print(len(maite_od_dataset))
-    12
+    >>> dataset: od.FieldwiseDataset = MyFieldwiseDataset(images, targets, locations)
+    >>> print([metadata["id"] for _, _, metadata in dataset])
+    [0, 1, 2, 3]
 
     """
 
