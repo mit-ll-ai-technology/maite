@@ -369,6 +369,142 @@ class DataLoader(
         a tuple, containing a sequence of model input data; a sequence
         of model target data; and a sequence of data-specific metadata.
 
+    Examples
+    --------
+
+    We create a class that implements the dataloader protocol and
+    returns a dummy set of data:
+
+    >>> import numpy as np
+    >>> from dataclasses import dataclass
+    >>> from fractions import Fraction
+    >>> from maite.protocols import multiobject_tracking as mot
+    >>> from itertools import count
+    >>> from typing import Iterator
+
+    We will return data in 2 batches.
+
+    >>> NUM_BATCHES = 2
+
+    For the input data in each batch, we will generate 2 video streams,
+    each with 5 frames composed from 8-bit pixels in 3 color channels,
+    with a height of 24 pixels and a width of 32 pixels.
+
+    >>> NUM_STREAMS = 2
+    >>> NUM_FRAMES = 5
+    >>> C, H, W = 3, 24, 32
+
+    Each video stream will use a frame rate of 15 frames per second and
+    a clock rate of 90 kHz.
+
+    >>> FRAME_DURATION = Fraction(1, 15)
+    >>> TIME_BASE = Fraction(1, 90000)
+
+    For the target data in each batch, each video stream will have two
+    objects. Both will have a randomly-drawn bounding box in each frame
+    of the stream (with lower and upper bounds on the width and height),
+    as well as a label chosen at random from 7 classes, a score, and a
+    tracking id.
+
+    >>> NUM_OBJECTS = 2
+    >>> LOWER_BOX_SIZE, UPPER_BOX_SIZE = 6, 12
+    >>> CLASSES = ("ant", "book", "cat", "duck", "elephant", "fish", "goat")
+
+    For the datum metadata in each batch, each video stream will have a
+    randomly generated location.
+
+    We will define the classes that are used to return data.
+
+    >>> @dataclass
+    ... class MyVideoFrame:
+    ...     pixels: np.ndarray
+    ...     time_s: float
+    ...     pts: int
+    ...     frame_index: int
+
+    >>> @dataclass
+    ... class MySingleFrameObjectTrackingTarget:
+    ...     boxes: np.ndarray
+    ...     labels: np.ndarray
+    ...     scores: np.ndarray
+    ...     track_ids: np.ndarray
+
+    >>> @dataclass
+    ... class MyMultiobjectTrackingTarget:
+    ...     frame_tracks: list[MySingleFrameObjectTrackingTarget]
+
+    >>> class MyDatumMetadata(mot.DatumMetadata):
+    ...     latitude: float
+    ...     longitude: float
+
+    Now we will define the dataloader class. It assigns sequential 'id'
+    values in the datum metadata, but otherwise generates random data.
+
+    >>> class MyDataLoader:
+    ...     def __iter__(
+    ...         self,
+    ...     ) -> Iterator[tuple[list[list[MyVideoFrame]], list[MyMultiobjectTrackingTarget], list[MyDatumMetadata]]]:
+    ...         rng = np.random.default_rng(0)
+    ...         datum_id = count()
+    ...
+    ...         for _ in range(NUM_BATCHES):
+    ...             stream_data = list(rng.integers(0, 256, (NUM_STREAMS, NUM_FRAMES, C, H, W), np.uint8))
+    ...             streams: list[list[MyVideoFrame]] = [
+    ...                 [
+    ...                     MyVideoFrame(
+    ...                         pixels=frame_pixels,
+    ...                         time_s=(frame_index * float(FRAME_DURATION)),
+    ...                         pts=(frame_index * (FRAME_DURATION // TIME_BASE)),
+    ...                         frame_index=frame_index,
+    ...                     )
+    ...                     for frame_index, frame_pixels in enumerate(stream_datum)
+    ...                 ]
+    ...                 for stream_datum in stream_data
+    ...             ]
+    ...
+    ...             box_sizes = rng.integers(LOWER_BOX_SIZE, UPPER_BOX_SIZE, (NUM_STREAMS, NUM_OBJECTS, NUM_FRAMES, 2))
+    ...             box_bottom_rights = rng.integers(box_sizes, np.array([W, H]))
+    ...             box_top_lefts = box_bottom_rights - box_sizes
+    ...             targets: list[MyMultiobjectTrackingTarget] = [
+    ...                 MyMultiobjectTrackingTarget(
+    ...                     frame_tracks=[
+    ...                         MySingleFrameObjectTrackingTarget(boxes[:, frame_index], labels, scores, track_ids)
+    ...                         for frame_index in range(NUM_FRAMES)
+    ...                     ]
+    ...                 )
+    ...                 for boxes, labels, scores, track_ids in zip(
+    ...                     np.concatenate([box_top_lefts, box_bottom_rights], axis=3),
+    ...                     rng.choice(len(CLASSES), (NUM_STREAMS, NUM_OBJECTS)),
+    ...                     np.ones((NUM_STREAMS, NUM_OBJECTS)),
+    ...                     np.broadcast_to(np.arange(1, 1 + NUM_OBJECTS), (NUM_STREAMS, NUM_OBJECTS)),
+    ...                 )
+    ...             ]
+    ...
+    ...             longitudes = rng.uniform(-np.pi, np.pi, NUM_STREAMS)
+    ...             latitudes = np.arcsin(rng.uniform(-1, 1, NUM_STREAMS))
+    ...             locations = np.degrees(np.column_stack((latitudes, longitudes)))
+    ...             datum_metadata: list[MyDatumMetadata] = [
+    ...                 MyDatumMetadata(
+    ...                     id=next(datum_id),
+    ...                     height=H,
+    ...                     width=W,
+    ...                     time_base=TIME_BASE,
+    ...                     size=stream_datum.nbytes,
+    ...                     latitude=latitude,
+    ...                     longitude=longitude,
+    ...                 )
+    ...                 for stream_datum, (latitude, longitude) in zip(stream_data, locations)
+    ...             ]
+    ...
+    ...             yield streams, targets, datum_metadata
+
+    We instantiate this class and inspect the datum metadata returned in
+    each batch.
+
+    >>> dataloader: mot.DataLoader = MyDataLoader()
+    >>> print([[metadata["id"] for metadata in datum_metadata] for _, _, datum_metadata in dataloader])
+    [[0, 1], [2, 3]]
+
     """
 
 
