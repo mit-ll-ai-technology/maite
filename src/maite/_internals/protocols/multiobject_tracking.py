@@ -358,27 +358,30 @@ class FieldwiseDataset(
     Protocol,
 ):
     """
-    A specialization of Dataset protocol (i.e., a subprotocol) that specifies additional
-    accessor methods for getting input, target, and metadata individually.
+    A specialization of the `Dataset` protocol with additional accessor
+    methods for retrieving a model input datum, a model target datum, or
+    datum-specific metadata.
 
     Methods
     -------
-    __getitem__(ind: int) -> tuple[VideoStream, MultiobjectTrackingTarget, DatumMetadata]
-        Provide map-style access to dataset elements. Returned tuple elements
-        correspond to model input type, model target type, and datum-specific metadata type,
-        respectively.
+    __getitem__(ind: int) -> tuple[VideoStream,
+    MultiobjectTrackingTarget, DatumMetadata]
+        Retrieve an item from the dataset at a given index. The returned
+        tuple contains a model input datum; a model target datum; and
+        datum-specific metadata.
 
     __len__() -> int
-        Return the number of data elements in the dataset.
+        Return the number of items in the dataset.
 
-    get_input(index: int, /) -> VideoStream:
-        Get input at the given index.
+    get_input(ind: int, /) -> VideoStream:
+        Retrieve a model input datum from the dataset at a given index.
 
-    get_target(index: int, /) -> MultiobjectTrackingTarget:
-        Get target at the given index.
+    get_target(ind: int, /) -> MultiobjectTrackingTarget:
+        Retrieve a model target datum from the dataset at a given index.
 
-    get_metadata(index: int, /) -> DatumMetadata:
-        Get metadata at the given index.
+    get_metadata(ind: int, /) -> DatumMetadata:
+        Retrieve datum-specific metadata from the dataset at a given
+        index.
     """
 
 
