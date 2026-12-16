@@ -382,6 +382,151 @@ class FieldwiseDataset(
     get_metadata(ind: int, /) -> DatumMetadata:
         Retrieve datum-specific metadata from the dataset at a given
         index.
+
+    Examples
+    --------
+
+    We generate a dummy set of data and use it with a class that
+    implements the dataset protocol:
+
+    >>> import numpy as np
+    >>> from dataclasses import dataclass
+    >>> from fractions import Fraction
+    >>> from maite.protocols import DatasetMetadata, multiobject_tracking as mot
+    >>> rng = np.random.default_rng(0)
+
+    For the input data, we will generate 4 video streams with 5 frames
+    each. Each frame consists of 8-bit pixels in 3 color channels, with
+    a height of 24 pixels and a width of 32 pixels.
+
+    >>> NUM_STREAMS = 4
+    >>> NUM_FRAMES = 5
+    >>> C, H, W = 3, 24, 32
+
+    >>> streams = list(rng.integers(0, 256, (NUM_STREAMS, NUM_FRAMES, C, H, W), np.uint8))
+
+    Each video stream will use a frame rate of 15 frames per second and
+    a clock rate of 90 kHz.
+
+    >>> FRAME_DURATION = Fraction(1, 15)
+    >>> TIME_BASE = Fraction(1, 90000)
+
+    For the target data, each video stream will have two objects. Both
+    will have a randomly-drawn bounding box in each frame of the stream
+    (with lower and upper bounds on the width and height), as well as a
+    label chosen at random from 7 classes, a score, and a tracking id.
+
+    >>> NUM_OBJECTS = 2
+    >>> LOWER_BOX_SIZE, UPPER_BOX_SIZE = 6, 12
+    >>> CLASSES = ("ant", "book", "cat", "duck", "elephant", "fish", "goat")
+
+    >>> box_sizes = rng.integers(LOWER_BOX_SIZE, UPPER_BOX_SIZE, (NUM_STREAMS, NUM_OBJECTS, NUM_FRAMES, 2))
+    >>> box_bottom_rights = rng.integers(box_sizes, np.array([W, H]))
+    >>> box_top_lefts = box_bottom_rights - box_sizes
+
+    >>> boxes = np.concatenate([box_top_lefts, box_bottom_rights], axis=3)
+    >>> labels = rng.choice(len(CLASSES), (NUM_STREAMS, NUM_OBJECTS))
+    >>> scores = np.ones((NUM_STREAMS, NUM_OBJECTS))
+    >>> track_ids = np.broadcast_to(np.arange(1, 1 + NUM_OBJECTS), (NUM_STREAMS, NUM_OBJECTS))
+    >>> targets = list(zip(boxes, labels, scores, track_ids))
+
+    For the datum metadata, each video stream will have a randomly
+    generated location.
+
+    >>> longitudes = rng.uniform(-np.pi, np.pi, NUM_STREAMS)
+    >>> latitudes = np.arcsin(rng.uniform(-1, 1, NUM_STREAMS))
+    >>> locations = list(np.degrees(np.column_stack((latitudes, longitudes))))
+
+    Next, we will define the classes that are used to return data.
+
+    >>> @dataclass
+    ... class MyVideoFrame:
+    ...     pixels: np.ndarray
+    ...     time_s: float
+    ...     pts: int
+    ...     frame_index: int
+
+    >>> @dataclass
+    ... class MySingleFrameObjectTrackingTarget:
+    ...     boxes: np.ndarray
+    ...     labels: np.ndarray
+    ...     scores: np.ndarray
+    ...     track_ids: np.ndarray
+
+    >>> @dataclass
+    ... class MyMultiobjectTrackingTarget:
+    ...     frame_tracks: list[MySingleFrameObjectTrackingTarget]
+
+    >>> class MyDatumMetadata(mot.DatumMetadata):
+    ...     latitude: float
+    ...     longitude: float
+
+    Now we will define a dataset class that can retrieve items from the
+    lists we randomly generated in order to return a datum.
+
+    >>> class MyFieldwiseDataset:
+    ...     metadata: DatasetMetadata = {
+    ...         "id": "dummy_streams",
+    ...         "index2label": dict(enumerate(CLASSES)),
+    ...     }
+    ...
+    ...     def __init__(
+    ...         self, streams: list[np.ndarray], targets: list[tuple[np.ndarray, ...]], locations: list[np.ndarray]
+    ...     ):
+    ...         self.streams = streams
+    ...         self.targets = targets
+    ...         self.locations = locations
+    ...
+    ...     def __len__(self) -> int:
+    ...         return len(self.streams)
+    ...
+    ...     def __getitem__(self, ind: int) -> tuple[list[MyVideoFrame], MyMultiobjectTrackingTarget, MyDatumMetadata]:
+    ...         return self.get_input(ind), self.get_target(ind), self.get_metadata(ind)
+    ...
+    ...     def get_input(self, ind: int, /) -> list[MyVideoFrame]:
+    ...         if ind < 0 or ind >= len(self):
+    ...             raise IndexError
+    ...         return [
+    ...             MyVideoFrame(
+    ...                 pixels=frame,
+    ...                 time_s=(frame_index * float(FRAME_DURATION)),
+    ...                 pts=(frame_index * (FRAME_DURATION // TIME_BASE)),
+    ...                 frame_index=frame_index,
+    ...             )
+    ...             for frame_index, frame in enumerate(self.streams[ind])
+    ...         ]
+    ...
+    ...     def get_target(self, ind: int, /) -> MyMultiobjectTrackingTarget:
+    ...         if ind < 0 or ind >= len(self):
+    ...             raise IndexError
+    ...         boxes, labels, scores, track_ids = self.targets[ind]
+    ...         frame_tracks = [
+    ...             MySingleFrameObjectTrackingTarget(boxes[:, frame_index], labels, scores, track_ids)
+    ...             for frame_index in range(NUM_FRAMES)
+    ...         ]
+    ...         return MyMultiobjectTrackingTarget(frame_tracks=frame_tracks)
+    ...
+    ...     def get_metadata(self, ind: int, /) -> MyDatumMetadata:
+    ...         if ind < 0 or ind >= len(self):
+    ...             raise IndexError
+    ...         latitude, longitude = self.locations[ind]
+    ...         return MyDatumMetadata(
+    ...             id=ind,
+    ...             height=H,
+    ...             width=W,
+    ...             time_base=TIME_BASE,
+    ...             size=self.streams[ind].nbytes,
+    ...             latitude=latitude,
+    ...             longitude=longitude,
+    ...         )
+
+    We instantiate this class and inspect the metadata of the items in
+    the dataset.
+
+    >>> dataset: mot.FieldwiseDataset = MyFieldwiseDataset(streams, targets, locations)
+    >>> print([metadata["id"] for _, _, metadata in dataset])
+    [0, 1, 2, 3]
+
     """
 
 
