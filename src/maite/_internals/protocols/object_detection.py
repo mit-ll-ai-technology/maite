@@ -84,34 +84,27 @@ Datum: TypeAlias = tuple[InputType, TargetType, DatumMetadataType]
 
 class Dataset(gen.Dataset[InputType, TargetType, DatumMetadataType], Protocol):
     """
-    A dataset protocol for object detection AI problem providing datum-level data
-    access.
-
-    Implementers must provide index lookup (via `__getitem__(ind: int)` method) and
-    support `len` (via `__len__()` method). Data elements looked up this way correspond
-    to individual examples (as opposed to batches).
-
-    Indexing into or iterating over the an object detection dataset returns a `tuple` of
-    types `Image`, `ObjectDetectionTarget`, and `DatumMetadata`. These
-    correspond to the model input type, model target type, and datum-level metadata,
-    respectively. The model input (`Image`) is expected to follow (C, H, W) shape semantics.
+    A dataset protocol for the object detection AI problem, providing
+    datum-level data access.
 
     Methods
     -------
 
-    __getitem__(ind: int) -> tuple[Image, ObjectDetectionTarget, DatumMetadata]
-        Provide mapping-style access to dataset elements. Returned tuple elements
-        correspond to model input type, model target type, and datum-specific metadata,
-        respectively.
+    __getitem__(ind: int) -> tuple[Image, ObjectDetectionTarget,
+    DatumMetadata]
+        Retrieve an item from the dataset at a given index. The returned
+        tuple contains a model input datum with shape `(C, H, W)`; a
+        model target datum; and datum-specific metadata.
 
     __len__() -> int
-        Return the number of data elements in the dataset.
+        Return the number of items in the dataset.
 
     Attributes
     ----------
 
     metadata : DatasetMetadata
-        A typed dictionary containing at least an 'id' field of type str
+        A typed dictionary with information about the dataset. An 'id'
+        key, which maps to a value of type `str`, is required.
 
     Examples
     --------
