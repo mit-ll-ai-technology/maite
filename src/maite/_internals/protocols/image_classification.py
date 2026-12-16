@@ -260,12 +260,12 @@ class DataLoader(gen.DataLoader[InputType, TargetType, DatumMetadataType], Proto
     Methods
     -------
 
-    __iter__ -> Iterator[tuple[Sequence[Image],
+    __iter__() -> Iterator[tuple[Sequence[Image],
     Sequence[ImgClassification], Sequence[DatumMetadata]]]
-        Iterate over batches of data. The iterator returns each batch as
-        a tuple, containing a sequence of model input data with shape
-        `(C, H, W)`; a sequence of model target data with shape `(Cl,)`;
-        and a sequence of data-specific metadata.
+        Iterate over batches of data. The iterator yields each batch as
+        a tuple containing a sequence of model inputs, each with shape
+        `(C, H, W)`; a sequence of model targets, each with shape `(Cl,)`;
+        and a sequence of datum-specific metadata.
 
     Examples
     --------
@@ -294,7 +294,8 @@ class DataLoader(gen.DataLoader[InputType, TargetType, DatumMetadataType], Proto
     For the datum metadata in each batch, we will randomly generate a
     location for each image.
 
-    We will define the classes that are used to return data.
+    We will define a class to return additional metadata beyond the
+    required keys in `maite.protocols.DatumMetadata`.
 
     >>> class MyDatumMetadata(DatumMetadata):
     ...     latitude: float

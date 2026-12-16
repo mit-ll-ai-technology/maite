@@ -350,10 +350,10 @@ class DataLoader(
 
     __iter__() -> Iterator[tuple[Sequence[Image],
     Sequence[ObjectDetectionTarget], Sequence[DatumMetadata]]]
-        Iterate over batches of data. The iterator returns each batch as
-        a tuple, containing a sequence of model input data with shape
+        Iterate over batches of data. The iterator yields each batch as
+        a tuple containing a sequence of model inputs, each with shape
         `(C, H, W)`; a sequence of model target data; and a sequence of
-        data-specific metadata.
+        datum-specific metadata.
 
     Examples
     --------

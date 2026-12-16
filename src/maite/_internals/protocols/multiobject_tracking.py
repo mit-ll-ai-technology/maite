@@ -363,11 +363,11 @@ class DataLoader(
     Methods
     -------
 
-    __iter__ -> Iterator[tuple[Sequence[VideoStream],
+    __iter__() -> Iterator[tuple[Sequence[VideoStream],
     Sequence[MultiobjectTrackingTarget], Sequence[DatumMetadata]]]
-        Iterate over batches of data. The iterator returns each batch as
-        a tuple, containing a sequence of model input data; a sequence
-        of model target data; and a sequence of data-specific metadata.
+        Iterate over batches of data. The iterator yields each batch as
+        a tuple containing a sequence of model input data; a sequence
+        of model target data; and a sequence of datum-specific metadata.
 
     Examples
     --------
@@ -378,9 +378,9 @@ class DataLoader(
     >>> import numpy as np
     >>> from dataclasses import dataclass
     >>> from fractions import Fraction
-    >>> from maite.protocols import multiobject_tracking as mot
     >>> from itertools import count
     >>> from typing import Iterator
+    >>> from maite.protocols import multiobject_tracking as mot
 
     We will return data in 2 batches.
 
