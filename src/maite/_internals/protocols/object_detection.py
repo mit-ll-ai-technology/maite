@@ -85,7 +85,7 @@ Datum: TypeAlias = tuple[InputType, TargetType, DatumMetadataType]
 class Dataset(gen.Dataset[InputType, TargetType, DatumMetadataType], Protocol):
     """
     A dataset protocol for the object detection AI problem, providing
-    datum-level data access.
+    datum-level access.
 
     Methods
     -------
@@ -93,8 +93,8 @@ class Dataset(gen.Dataset[InputType, TargetType, DatumMetadataType], Protocol):
     __getitem__(ind: int) -> tuple[Image, ObjectDetectionTarget,
     DatumMetadata]
         Retrieve an item from the dataset at a given index. The returned
-        tuple contains a model input datum with shape `(C, H, W)`; a
-        model target datum; and datum-specific metadata.
+        tuple contains a model input with shape `(C, H, W)`; a model
+        target; and datum-specific metadata.
 
     __len__() -> int
         Return the number of items in the dataset.
@@ -109,8 +109,9 @@ class Dataset(gen.Dataset[InputType, TargetType, DatumMetadataType], Protocol):
     Examples
     --------
 
-    We generate a dummy set of data and use it with a class that
-    implements the lightweight dataset protocol:
+    We create an implementation of the dataset protocol that returns
+    items containing dummy model inputs, model targets, and
+    datum-specific metadata.
 
     >>> import numpy as np
     >>> from dataclasses import dataclass
@@ -352,23 +353,24 @@ class DataLoader(
 ):
     """
     A dataloader protocol for the object detection AI problem, providing
-    batch-level data access.
+    batch-level access.
 
     Methods
     -------
 
     __iter__() -> Iterator[tuple[Sequence[Image],
     Sequence[ObjectDetectionTarget], Sequence[DatumMetadata]]]
-        Iterate over batches of data. The iterator yields each batch as
-        a tuple containing a sequence of model inputs, each with shape
+        Iterate over batches. The iterator yields each batch as a tuple
+        containing a sequence of model inputs, each with shape
         `(C, H, W)`; a sequence of model targets; and a sequence of
         datum-specific metadata.
 
     Examples
     --------
 
-    We create an implementation of the dataloader protocol that returns
-    dummy data.
+    We create an implementation of the dataloader protocol that yields
+    batches containing dummy model inputs, model targets, and
+    datum-specific metadata.
 
     >>> import numpy as np
     >>> from dataclasses import dataclass
@@ -376,9 +378,9 @@ class DataLoader(
     >>> from typing import Iterator
     >>> from maite.protocols import DatumMetadata, object_detection as od
 
-    We will return data in 2 batches. For the input data in each batch,
-    we will generate 2 images, each having 8-bit pixels in 3 color
-    channels, with a height of 24 pixels and a width of 32 pixels.
+    We will yield 2 batches. For the input data in each batch, we will
+    generate 2 images, each having 8-bit pixels in 3 color channels,
+    with a height of 24 pixels and a width of 32 pixels.
 
     >>> NUM_BATCHES = 2
     >>> NUM_IMAGES = 2
@@ -409,7 +411,7 @@ class DataLoader(
     ...     longitude: float
 
     Now we will define a dataloader class that assigns sequential 'id'
-    values in the datum metadata, but otherwise generates random data.
+    values in the datum metadata, but otherwise generates random values.
 
     >>> class MyDataLoader:
     ...     def __iter__(

@@ -51,7 +51,7 @@ Datum: TypeAlias = tuple[
 class Dataset(gen.Dataset[InputType, TargetType, DatumMetadataType], Protocol):
     """
     A dataset protocol for the image classification AI problem,
-    providing datum-level data access.
+    providing datum-level access.
 
     Methods
     -------
@@ -59,9 +59,8 @@ class Dataset(gen.Dataset[InputType, TargetType, DatumMetadataType], Protocol):
     __getitem__(ind: int) -> tuple[Image, ImgClassification,
     DatumMetadata]
         Retrieve an item from the dataset at a given index. The returned
-        tuple contains a model input datum with shape `(C, H, W)`; a
-        model target datum with shape `(Cl,)`; and datum-specific
-        metadata.
+        tuple contains a model input with shape `(C, H, W)`; a model
+        target with shape `(Cl,)`; and datum-specific metadata.
 
     __len__() -> int
         Return the number of items in the dataset.
@@ -76,8 +75,9 @@ class Dataset(gen.Dataset[InputType, TargetType, DatumMetadataType], Protocol):
     Examples
     --------
 
-    We create a dummy set of data and use it to create a class that
-    implements this lightweight dataset protocol:
+    We create an implementation of the dataset protocol that returns
+    items containing dummy model inputs, model targets, and
+    datum-specific metadata.
 
     >>> import numpy as np
     >>> from maite.protocols import DatasetMetadata, DatumMetadata, image_classification as ic
@@ -269,32 +269,33 @@ class FieldwiseDataset(
 class DataLoader(gen.DataLoader[InputType, TargetType, DatumMetadataType], Protocol):
     """
     A dataloader protocol for the image classification AI problem,
-    providing batch-level data access.
+    providing batch-level access.
 
     Methods
     -------
 
     __iter__() -> Iterator[tuple[Sequence[Image],
     Sequence[ImgClassification], Sequence[DatumMetadata]]]
-        Iterate over batches of data. The iterator yields each batch as
-        a tuple containing a sequence of model inputs, each with shape
+        Iterate over batches. The iterator yields each batch as a tuple
+        containing a sequence of model inputs, each with shape
         `(C, H, W)`; a sequence of model targets, each with shape `(Cl,)`;
         and a sequence of datum-specific metadata.
 
     Examples
     --------
 
-    We create an implementation of the dataloader protocol that returns
-    dummy data.
+    We create an implementation of the dataloader protocol that yields
+    batches containing dummy model inputs, model targets, and
+    datum-specific metadata.
 
     >>> import numpy as np
     >>> from itertools import count
     >>> from typing import Iterator
     >>> from maite.protocols import DatumMetadata, image_classification as ic
 
-    We will return data in 2 batches. For the input data in each batch,
-    we will generate 2 images, each having 8-bit pixels in 3 color
-    channels, with a height of 24 pixels and a width of 32 pixels.
+    We will yield 2 batches. For the input data in each batch, we will
+    generate 2 images, each having 8-bit pixels in 3 color channels,
+    with a height of 24 pixels and a width of 32 pixels.
 
     >>> NUM_BATCHES = 2
     >>> NUM_IMAGES = 2
@@ -316,7 +317,7 @@ class DataLoader(gen.DataLoader[InputType, TargetType, DatumMetadataType], Proto
     ...     longitude: float
 
     Now we will define a dataloader class that assigns sequential 'id'
-    values in the datum metadata, but otherwise generates random data.
+    values in the datum metadata, but otherwise generates random values.
 
     >>> class MyDataLoader:
     ...     def __iter__(self) -> Iterator[tuple[list[np.ndarray], list[np.ndarray], list[MyDatumMetadata]]]:

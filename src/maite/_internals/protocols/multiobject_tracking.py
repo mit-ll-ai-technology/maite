@@ -189,7 +189,7 @@ class Dataset(
 ):
     """
     A dataset protocol for the multi-object tracking AI problem,
-    providing datum-level data access.
+    providing datum-level access.
 
     Methods
     -------
@@ -197,8 +197,8 @@ class Dataset(
     __getitem__(ind: int) -> tuple[VideoStream,
     MultiobjectTrackingTarget, DatumMetadata]
         Retrieve an item from the dataset at a given index. The returned
-        tuple contains a model input datum; a model target datum; and
-        datum-specific metadata.
+        tuple contains a model input; a model target; and datum-specific
+        metadata.
 
     __len__() -> int
         Return the number of items in the dataset.
@@ -213,8 +213,9 @@ class Dataset(
     Examples
     --------
 
-    We generate a dummy set of data and use it with a class that
-    implements the lightweight dataset protocol:
+    We create an implementation of the dataset protocol that returns
+    items containing dummy model inputs, model targets, and
+    datum-specific metadata.
 
     >>> import numpy as np
     >>> from dataclasses import dataclass
@@ -537,22 +538,23 @@ class DataLoader(
 ):
     """
     A dataloader protocol for the multi-object tracking AI problem,
-    providing batch-level data access.
+    providing batch-level access.
 
     Methods
     -------
 
     __iter__() -> Iterator[tuple[Sequence[VideoStream],
     Sequence[MultiobjectTrackingTarget], Sequence[DatumMetadata]]]
-        Iterate over batches of data. The iterator yields each batch as
-        a tuple containing a sequence of model inputs; a sequence of
-        model targets; and a sequence of datum-specific metadata.
+        Iterate over batches. The iterator yields each batch as a tuple
+        containing a sequence of model inputs; a sequence of model
+        targets; and a sequence of datum-specific metadata.
 
     Examples
     --------
 
-    We create a class that implements the dataloader protocol and
-    returns a dummy set of data:
+    We create an implementation of the dataloader protocol that yields
+    batches containing dummy model inputs, model targets, and
+    datum-specific metadata.
 
     >>> import numpy as np
     >>> from dataclasses import dataclass
@@ -561,14 +563,12 @@ class DataLoader(
     >>> from typing import Iterator
     >>> from maite.protocols import multiobject_tracking as mot
 
-    We will return data in 2 batches.
+    We will yield 2 batches. For the input data in each batch, we will
+    generate 2 video streams, each with 5 frames composed from 8-bit
+    pixels in 3 color channels, with a height of 24 pixels and a width
+    of 32 pixels.
 
     >>> NUM_BATCHES = 2
-
-    For the input data in each batch, we will generate 2 video streams,
-    each with 5 frames composed from 8-bit pixels in 3 color channels,
-    with a height of 24 pixels and a width of 32 pixels.
-
     >>> NUM_STREAMS = 2
     >>> NUM_FRAMES = 5
     >>> C, H, W = 3, 24, 32
@@ -617,7 +617,7 @@ class DataLoader(
     ...     longitude: float
 
     Now we will define the dataloader class. It assigns sequential 'id'
-    values in the datum metadata, but otherwise generates random data.
+    values in the datum metadata, but otherwise generates random values.
 
     >>> class MyDataLoader:
     ...     def __iter__(
