@@ -342,70 +342,52 @@ class DataLoader(
     Protocol,
 ):
     """
-    A dataloader protocol for the object detection AI problem providing
+    A dataloader protocol for the object detection AI problem, providing
     batch-level data access.
-
-    Implementers must provide an iterable object (returning an iterator via the
-    `__iter__` method) that yields tuples containing batches of data. These tuples
-    contain types `Sequence[Image]` (elements of shape `(C, H, W)`),
-    `Sequence[ObjectDetectionTarget]`, and `Sequence[DatumMetadata]`,
-    which correspond to model input batch, model target batch, and a datum metadata batch.
-
-    Note: Unlike Dataset, this protocol does not require indexing support, only iterating.
-
 
     Methods
     -------
 
-    __iter__() -> Iterator[tuple[Sequence[Image], Sequence[ObjectDetectionTarget], Sequence[DatumMetadata]]]
-        Return an iterator over batches of data, where each batch contains a tuple of
-        of model input batch (as `Sequence[Image]`), model target batch (as
-        `Sequence[ObjectDetectionTarget]`), and batched datum-level metadata
-        (as `Sequence[DatumMetadata]`), respectively.
+    __iter__() -> Iterator[tuple[Sequence[Image],
+    Sequence[ObjectDetectionTarget], Sequence[DatumMetadata]]]
+        Iterate over batches of data. The iterator yields each batch as
+        a tuple containing a sequence of model inputs, each with shape
+        `(C, H, W)`; a sequence of model target data; and a sequence of
+        datum-specific metadata.
 
     Examples
     --------
 
-    We create an implementation of the dataloader protocol that returns dummy data.
+    We create an implementation of the dataloader protocol that returns
+    dummy data.
 
     >>> import numpy as np
     >>> from dataclasses import dataclass
-    >>> from maite.protocols import DatumMetadata, DatasetMetadata, object_detection as od
     >>> from itertools import count
-    >>> from typing import Generator, Iterator
+    >>> from typing import Iterator
+    >>> from maite.protocols import DatumMetadata, object_detection as od
 
-    We will return 3 batches with 4 images each, where each image has 3 color channels
-    and a height and width of 10 pixels.
+    We will return data in 2 batches. For the input data in each batch,
+    we will generate 2 images, each having 8-bit pixels in 3 color
+    channels, with a height of 24 pixels and a width of 32 pixels.
 
-    >>> N_BATCHES = 3
-    >>> N_DATUM = 4
-    >>> C, H, W = 3, 10, 10
+    >>> NUM_BATCHES = 2
+    >>> NUM_IMAGES = 2
+    >>> C, H, W = 3, 24, 32
 
-    Each image may have zero, one, or two detections, which will be chosen at random.
-    Each detection will have a randomly-drawn bounding box (with a minimum and maximum
-    size in each dimension) and a label chosen randomly from 2 classes. The bounding
-    box coordinates and labels are the "annotations" for the image.
+    For the target data in each batch, each image will have two objects.
+    Each object will have a randomly-drawn bounding box (with lower and
+    upper bounds on the width and height), as well as a label chosen at
+    random from 7 classes and a score.
 
-    >>> MAX_DETECTIONS = 2
-    >>> MIN_BOX_SIZE, MAX_BOX_SIZE = 2, 4
-    >>> N_CLASSES = 2
-    >>> def generate_random_annotations() -> Generator[np.ndarray]:
-    ...     for _ in range(N_DATUM):
-    ...         n_detections = np.random.choice(MAX_DETECTIONS + 1)
-    ...         box_sizes = np.random.randint(MIN_BOX_SIZE, MAX_BOX_SIZE, (n_detections, 2))
-    ...         box_tl_coords = np.random.randint(0, np.array([W, H]) - box_sizes)
-    ...         box_br_coords = box_tl_coords + box_sizes
-    ...         labels = np.random.choice(N_CLASSES, (n_detections, 1))
-    ...         yield np.hstack([box_tl_coords, box_br_coords, labels])
+    >>> NUM_OBJECTS = 2
+    >>> LOWER_BOX_SIZE, UPPER_BOX_SIZE = 6, 12
+    >>> CLASSES = ("ant", "book", "cat", "duck", "elephant", "fish", "goat")
 
-    Each image has a randomly-chosen hour of day that it was taken. The datum-specific
-    metadata class is extended to include the hour of day (along with the unique id).
+    For the datum metadata in each batch, we will randomly generate a
+    location for each image.
 
-    >>> class MyDatumMetadata(DatumMetadata):
-    ...     hour_of_day: int
-
-    An object detection target class defines the bounding boxes, labels, and scores
-    for each detection in an image.
+    We will define the classes that are used to return data.
 
     >>> @dataclass
     ... class MyObjectDetectionTarget:
@@ -413,32 +395,51 @@ class DataLoader(
     ...     labels: np.ndarray
     ...     scores: np.ndarray
 
-    The dataloader assigns sequential 'id' values to each datapoint, but otherwise
-    the data it returns during each iteration is randomly generated.
+    >>> class MyDatumMetadata(DatumMetadata):
+    ...     latitude: float
+    ...     longitude: float
+
+    Now we will define a dataloader class that assigns sequential 'id'
+    values in the datum metadata, but otherwise generates random data.
 
     >>> class MyDataLoader:
     ...     def __iter__(
     ...         self,
     ...     ) -> Iterator[tuple[list[np.ndarray], list[MyObjectDetectionTarget], list[MyDatumMetadata]]]:
+    ...         rng = np.random.default_rng(0)
     ...         datum_id = count()
-    ...         for _ in range(N_BATCHES):
-    ...             images: list[np.ndarray] = list(np.random.rand(N_DATUM, C, H, W))
-    ...             annotations: list[np.ndarray] = list(generate_random_annotations())
-    ...             boxes: list[np.ndarray] = [a[:, :-1] for a in annotations]
-    ...             labels: list[np.ndarray] = [a[:, -1:] for a in annotations]
-    ...             scores: list[np.ndarray] = [np.ones_like(l) for l in labels]
-    ...             od_targets = list(map(MyObjectDetectionTarget, boxes, labels, scores))
-    ...             hours_of_day = list(np.random.choice(24, N_DATUM))
-    ...             datum_metadata: list[MyDatumMetadata] = [
-    ...                 MyDatumMetadata(id=next(datum_id), hour_of_day=h) for h in hours_of_day
+    ...
+    ...         for _ in range(NUM_BATCHES):
+    ...             images = list(rng.integers(0, 256, (NUM_IMAGES, C, H, W), np.uint8))
+    ...
+    ...             box_sizes = rng.integers(LOWER_BOX_SIZE, UPPER_BOX_SIZE, (NUM_IMAGES, NUM_OBJECTS, 2))
+    ...             box_bottom_rights = rng.integers(box_sizes, np.array([W, H]))
+    ...             box_top_lefts = box_bottom_rights - box_sizes
+    ...             targets = [
+    ...                 MyObjectDetectionTarget(boxes, labels, scores)
+    ...                 for boxes, labels, scores in zip(
+    ...                     np.concatenate([box_top_lefts, box_bottom_rights], axis=2),
+    ...                     rng.choice(len(CLASSES), (NUM_IMAGES, NUM_OBJECTS)),
+    ...                     np.ones((NUM_IMAGES, NUM_OBJECTS)),
+    ...                 )
     ...             ]
-    ...             yield images, od_targets, datum_metadata
+    ...
+    ...             longitudes = rng.uniform(-np.pi, np.pi, NUM_IMAGES)
+    ...             latitudes = np.arcsin(rng.uniform(-1, 1, NUM_IMAGES))
+    ...             locations = np.degrees(np.column_stack((latitudes, longitudes)))
+    ...             datum_metadata: list[MyDatumMetadata] = [
+    ...                 MyDatumMetadata(id=next(datum_id), latitude=latitude, longitude=longitude)
+    ...                 for latitude, longitude in locations
+    ...             ]
+    ...
+    ...             yield images, targets, datum_metadata
 
-    We can typehint an instance of the above class as a DataLoader and inspect the sizes of each batch:
+    We instantiate this class and inspect the datum metadata returned in
+    each batch.
 
     >>> dataloader: od.DataLoader = MyDataLoader()
-    >>> print([len(images) for images, _, _ in dataloader])
-    [4, 4, 4]
+    >>> print([[metadata["id"] for metadata in datum_metadata] for _, _, datum_metadata in dataloader])
+    [[0, 1], [2, 3]]
 
     """
 

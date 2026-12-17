@@ -254,72 +254,79 @@ class FieldwiseDataset(
 
 class DataLoader(gen.DataLoader[InputType, TargetType, DatumMetadataType], Protocol):
     """
-    A dataloader protocol for the image classification AI problem providing
-    batch-level data access.
-
-    Implementers must provide an iterable object (returning an iterator via the
-    `__iter__` method) that yields tuples containing batches of data. These tuples
-    contain types `Sequence[Image]` (elements of shape `(C, H, W)`),
-    `Sequence[ImgClassification]` (elements shape `(Cl, )`), and `Sequence[DatumMetadata]`,
-    which correspond to model input batch, model target type batch, and a datum metadata batch.
-
-    Note: Unlike Dataset, this protocol does not require indexing support, only iterating.
+    A dataloader protocol for the image classification AI problem,
+    providing batch-level data access.
 
     Methods
     -------
 
-    __iter__ -> Iterator[tuple[Sequence[Image], Sequence[ImgClassification], Sequence[DatumMetadata]]]
-        Return an iterator over batches of data, where each batch contains a tuple of
-        of model input batch (as `Sequence[Image]`), model target batch (as
-        `Sequence[ImgClassification]`), and batched datum-level metadata
-        (as `Sequence[DatumMetadata]`), respectively.
+    __iter__() -> Iterator[tuple[Sequence[Image],
+    Sequence[ImgClassification], Sequence[DatumMetadata]]]
+        Iterate over batches of data. The iterator yields each batch as
+        a tuple containing a sequence of model inputs, each with shape
+        `(C, H, W)`; a sequence of model targets, each with shape `(Cl,)`;
+        and a sequence of datum-specific metadata.
 
     Examples
     --------
 
-    We create an implementation of the dataloader protocol that returns dummy data.
+    We create an implementation of the dataloader protocol that returns
+    dummy data.
 
     >>> import numpy as np
     >>> from itertools import count
     >>> from typing import Iterator
+    >>> from maite.protocols import DatumMetadata, image_classification as ic
 
-    Assume there are 5 classes, and we want to return 3 batches of data, where
-    each batch has 4 datapoints and 4 target labels:
+    We will return data in 2 batches. For the input data in each batch,
+    we will generate 2 images, each having 8-bit pixels in 3 color
+    channels, with a height of 24 pixels and a width of 32 pixels.
 
-    >>> N_CLASSES: int = 5
-    >>> N_BATCHES: int = 3
-    >>> N_DATUM: int = 4
+    >>> NUM_BATCHES = 2
+    >>> NUM_IMAGES = 2
+    >>> C, H, W = 3, 24, 32
 
-    We want each datapoint's metadata to have a unique integer 'id' field and a
-    floating-point 'hour_of_day' field, so we subclass the `DatumMetadata` TypedDict:
+    For the target data in each batch, we will assign each image a
+    one-hot label chosen at random from 7 classes.
 
-    >>> from maite.protocols import DatumMetadata
+    >>> CLASSES = ("ant", "book", "cat", "duck", "elephant", "fish", "goat")
+
+    For the datum metadata in each batch, we will randomly generate a
+    location for each image.
+
+    We will define a class to return additional metadata beyond the
+    required keys in `maite.protocols.DatumMetadata`.
+
     >>> class MyDatumMetadata(DatumMetadata):
-    ...     hour_of_day: float
+    ...     latitude: float
+    ...     longitude: float
 
-    The dataloader assigns sequential 'id' values to each datapoint, but otherwise
-    the data it returns during each iteration is randomly generated.
+    Now we will define a dataloader class that assigns sequential 'id'
+    values in the datum metadata, but otherwise generates random data.
 
     >>> class MyDataLoader:
     ...     def __iter__(self) -> Iterator[tuple[list[np.ndarray], list[np.ndarray], list[MyDatumMetadata]]]:
+    ...         rng = np.random.default_rng(0)
     ...         datum_id = count()
-    ...         for _ in range(N_BATCHES):
-    ...             images: list[np.ndarray] = list(np.random.rand(N_DATUM, 3, 32, 16))
-    ...             targets: list[np.ndarray] = list(np.eye(N_CLASSES)[np.random.choice(N_CLASSES, N_DATUM)])
+    ...
+    ...         for _ in range(NUM_BATCHES):
+    ...             images = list(rng.integers(0, 256, (NUM_IMAGES, C, H, W), np.uint8))
+    ...             labels_onehot = list(np.eye(len(CLASSES))[rng.choice(len(CLASSES), NUM_IMAGES)])
+    ...             longitudes = rng.uniform(-np.pi, np.pi, NUM_IMAGES)
+    ...             latitudes = np.arcsin(rng.uniform(-1, 1, NUM_IMAGES))
+    ...             locations = np.degrees(np.column_stack((latitudes, longitudes)))
     ...             datum_metadata: list[MyDatumMetadata] = [
-    ...                 MyDatumMetadata(id=next(datum_id), hour_of_day=np.random.rand() * 24) for _ in range(N_DATUM)
+    ...                 MyDatumMetadata(id=next(datum_id), latitude=latitude, longitude=longitude)
+    ...                 for latitude, longitude in locations
     ...             ]
-    ...             yield images, targets, datum_metadata
+    ...             yield images, labels_onehot, datum_metadata
 
-    We can typehint an instance of the above class as a DataLoader:
+    We instantiate this class and inspect the datum metadata returned in
+    each batch.
 
-    >>> from maite.protocols import image_classification as ic
     >>> dataloader: ic.DataLoader = MyDataLoader()
-
-    Finally, we iterate over all batches and print the size of each batch:
-
-    >>> print([len(images) for images, _, _ in dataloader])
-    [4, 4, 4]
+    >>> print([[metadata["id"] for metadata in datum_metadata] for _, _, datum_metadata in dataloader])
+    [[0, 1], [2, 3]]
 
     """
 
