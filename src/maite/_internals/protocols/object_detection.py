@@ -361,7 +361,7 @@ class DataLoader(
     Sequence[ObjectDetectionTarget], Sequence[DatumMetadata]]]
         Iterate over batches of data. The iterator yields each batch as
         a tuple containing a sequence of model inputs, each with shape
-        `(C, H, W)`; a sequence of model target data; and a sequence of
+        `(C, H, W)`; a sequence of model targets; and a sequence of
         datum-specific metadata.
 
     Examples

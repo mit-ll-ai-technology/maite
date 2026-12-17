@@ -545,8 +545,8 @@ class DataLoader(
     __iter__() -> Iterator[tuple[Sequence[VideoStream],
     Sequence[MultiobjectTrackingTarget], Sequence[DatumMetadata]]]
         Iterate over batches of data. The iterator yields each batch as
-        a tuple containing a sequence of model input data; a sequence
-        of model target data; and a sequence of datum-specific metadata.
+        a tuple containing a sequence of model inputs; a sequence of
+        model targets; and a sequence of datum-specific metadata.
 
     Examples
     --------
