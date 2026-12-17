@@ -1,0 +1,1377 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>maite._internals.protocols.multiobject_tracking &#8212; maite 0.10.6.dev18+gc6a6ad3ad documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-codeautolink.css?v=b2176991" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=aaea0675" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../_static/documentation_options.js?v=aaf78d9f"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=30646c52"></script>
+    <script async="async" src="https://www.googletagmanager.com/gtag/js?id=UA-115029372-2"></script>
+    <script src="../../../../_static/gtag.js"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/maite/_internals/protocols/multiobject_tracking';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="../../../../_static/pypi_icon.js?v=74687d30"></script>
+    <script src="../../../../_static/condaforge_icon.js?v=19caf20c"></script>
+    <script src="../../../../_static/anaconda_icon.js?v=e3074ad8"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.10.6" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">maite 0.10.6.dev18+gc6a6ad3ad documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_tos.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../explanation.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api_reference.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../changes.html">
+    Changelog
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/mit-ll-ai-technology/maite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/maite/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-pypi fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/conda-forge/maite" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-anaconda fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../how_tos.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../explanation.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api_reference.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../glossary.html">
+    Glossary
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../changes.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/mit-ll-ai-technology/maite" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/maite/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-pypi fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/conda-forge/maite" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-anaconda fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">maite._internals.protocols.multiobject_tracking</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for maite._internals.protocols.multiobject_tracking</h1><div class="highlight"><pre>
+<span></span><span class="c1"># import component generics from generic.py and specialize them for</span>
+<span class="c1"># multi-object tracking domain</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">TypeAlias</span><span class="p">,</span> <span class="n">runtime_checkable</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReadOnly</span><span class="p">,</span> <span class="n">Required</span><span class="p">,</span> <span class="n">TypeAliasType</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">maite</span><span class="w"> </span><span class="kn">import</span> <span class="n">protocols</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">maite._internals.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">generic</span> <span class="k">as</span> <span class="n">gen</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">maite.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
+
+
+<div class="viewcode-block" id="VideoFrame">
+<a class="viewcode-back" href="../../../../generated/maite.protocols.multiobject_tracking.VideoFrame.html#maite.protocols.multiobject_tracking.VideoFrame">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">VideoFrame</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Contents of a single decoded video frame.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    pixels : ArrayLike</span>
+<span class="sd">        An array representing pixel values in a single frame with (C, H, W) shape semantics</span>
+
+<span class="sd">    time_s : float</span>
+<span class="sd">        Time associated with video frame (relative to 0 seconds for first frame of source)</span>
+
+<span class="sd">    pts : int</span>
+<span class="sd">        Presentation time stamp associated with video frame (relative to 0 for first frame of source)</span>
+
+<span class="sd">    frame_index : int</span>
+<span class="sd">        Zero-based index of this frame within the yielded `VideoStream`</span>
+<span class="sd">        (i.e., decode/sampling output order). This is not necessarily the</span>
+<span class="sd">        absolute frame number in the source video.</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pixels</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ArrayLike</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">time_s</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">frame_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span> <span class="o">...</span></div>
+
+
+
+<div class="viewcode-block" id="SingleFrameObjectTrackingTarget">
+<a class="viewcode-back" href="../../../../generated/maite.protocols.multiobject_tracking.SingleFrameObjectTrackingTarget.html#maite.protocols.multiobject_tracking.SingleFrameObjectTrackingTarget">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SingleFrameObjectTrackingTarget</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Single-frame object-tracking target.</span>
+
+<span class="sd">    This class is used to encode frame-level detections/tracks (both predictions and ground-truth labels) in the</span>
+<span class="sd">    multi-object tracking AI problem.</span>
+
+<span class="sd">    Implementers must populate the following attributes:</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    boxes : ArrayLike</span>
+<span class="sd">        An array representing object detection boxes in a single frame with x0, y0, x1, y1</span>
+<span class="sd">        format and shape `(N_DETECTIONS, 4)`</span>
+
+<span class="sd">    labels : ArrayLike</span>
+<span class="sd">        An array representing the integer labels associated with each detection box of shape</span>
+<span class="sd">        `(N_DETECTIONS,)`</span>
+
+<span class="sd">    scores: ArrayLike</span>
+<span class="sd">        An array representing the scores associated with each box (of shape `(N_DETECTIONS,)`</span>
+<span class="sd">        or `(N_DETECTIONS, N_CLASSES)`.</span>
+
+<span class="sd">    track_ids: ArrayLike</span>
+<span class="sd">        An array of per-detection track identifiers with shape `(N_DETECTIONS,)`.</span>
+<span class="sd">        Use non-negative integer-like values for tracked detections, and `-1` for</span>
+<span class="sd">        detections that are not assigned to any track. `NaN` values are not supported.</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">boxes</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ArrayLike</span><span class="p">:</span>  <span class="c1"># shape (N_DETECTIONS, 4), format X0, Y0, X1, Y1</span>
+        <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">labels</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ArrayLike</span><span class="p">:</span>  <span class="c1"># label for each box, shape (N_DETECTIONS,)</span>
+        <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">scores</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ArrayLike</span><span class="p">:</span>  <span class="c1"># shape (N_DETECTIONS,) or (N_DETECTIONS, CLASSES)</span>
+        <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">track_ids</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ArrayLike</span><span class="p">:</span>  <span class="c1"># shape (N_DETECTIONS,); track IDs are &gt;= 0, with -1 reserved for untracked detections (no NaNs)</span>
+        <span class="o">...</span></div>
+
+
+
+<div class="viewcode-block" id="MultiobjectTrackingTarget">
+<a class="viewcode-back" href="../../../../generated/maite.protocols.multiobject_tracking.MultiobjectTrackingTarget.html#maite.protocols.multiobject_tracking.MultiobjectTrackingTarget">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MultiobjectTrackingTarget</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Set of tracked objects over a sequence of frames.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    frame_tracks : Sequence[SingleFrameObjectTrackingTarget]</span>
+<span class="sd">        A sequence whose elements represent frame-level detections in sequential frames of a video</span>
+
+<span class="sd">    """</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">frame_tracks</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">SingleFrameObjectTrackingTarget</span><span class="p">]:</span> <span class="o">...</span></div>
+
+
+
+<span class="c1">## Alternative (that wouldn't allow for additional fields)</span>
+<span class="c1"># MultiobjectTrackingTarget: TypeAlias = Sequence[SingleFrameObjectTrackingTarget]</span>
+
+
+<div class="viewcode-block" id="DatumMetadata">
+<a class="viewcode-back" href="../../../../generated/maite.protocols.multiobject_tracking.DatumMetadata.html#maite.protocols.multiobject_tracking.DatumMetadata">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DatumMetadata</span><span class="p">(</span><span class="n">protocols</span><span class="o">.</span><span class="n">DatumMetadata</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Typed dictionary containing salient characteristics of video.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    id : ReadOnly[str | int]</span>
+<span class="sd">        Unique datum identifier</span>
+<span class="sd">    height : ReadOnly[int]</span>
+<span class="sd">        Video height in pixels</span>
+<span class="sd">    width : ReadOnly[int]</span>
+<span class="sd">        Video width in pixels</span>
+<span class="sd">    time_base : ReadOnly[Fraction]</span>
+<span class="sd">        Video time base in fractions of a second</span>
+<span class="sd">    size : ReadOnly[int]</span>
+<span class="sd">        Video size in bytes</span>
+<span class="sd">    """</span>
+
+    <span class="nb">id</span><span class="p">:</span> <span class="n">Required</span><span class="p">[</span><span class="n">ReadOnly</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">]]</span>
+    <span class="n">height</span><span class="p">:</span> <span class="n">ReadOnly</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
+    <span class="n">width</span><span class="p">:</span> <span class="n">ReadOnly</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
+    <span class="n">time_base</span><span class="p">:</span> <span class="n">ReadOnly</span><span class="p">[</span><span class="n">Fraction</span><span class="p">]</span>
+    <span class="n">size</span><span class="p">:</span> <span class="n">ReadOnly</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DatasetMetadata</span><span class="p">(</span><span class="n">protocols</span><span class="o">.</span><span class="n">DatasetMetadata</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Multi-object tracking dataset-level metadata</span>
+
+<span class="sd">    Dictionaries satisfying this type require an 'id' for the</span>
+<span class="sd">    dataset and may provide an index2label field mapping integer</span>
+<span class="sd">    identifiers for class labels to their string descriptions</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    id : str</span>
+<span class="sd">        Identifier for a single Dataset instance</span>
+<span class="sd">    index2label : NotRequired[ReadOnly[dict[int, str]]]</span>
+<span class="sd">        Mapping from integer labels to corresponding string descriptions</span>
+<span class="sd">    """</span>
+
+
+<span class="c1"># These are the *plain* public primitives. They carry NO value-based predicates (no</span>
+<span class="c1"># `Annotated[..., Is[...]]`): the runtime-verification forms that do live in</span>
+<span class="c1"># `maite._internals.protocols.runtime_verify.multiobject_tracking` and are re-attached by</span>
+<span class="c1"># spotcheck at runtime. `MultiobjectTrackingTarget` (above) is the `@runtime_checkable`</span>
+<span class="c1"># protocol class itself, so `isinstance(x, MultiobjectTrackingTarget)` works. `VideoStream`</span>
+<span class="c1"># uses `TypeAliasType` for a distinct object identity and a stable static display name.</span>
+
+<span class="n">VideoStream</span> <span class="o">=</span> <span class="n">TypeAliasType</span><span class="p">(</span><span class="s2">"VideoStream"</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">VideoFrame</span><span class="p">])</span>
+
+
+<span class="c1"># Role-based type aliases for convenience.</span>
+
+<span class="n">InputType</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">VideoStream</span>
+
+<span class="n">TargetType</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">MultiobjectTrackingTarget</span>
+
+<span class="n">DatumMetadataType</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">DatumMetadata</span>
+
+<span class="n">Datum</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">InputType</span><span class="p">,</span> <span class="n">TargetType</span><span class="p">,</span> <span class="n">DatumMetadataType</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="Dataset">
+<a class="viewcode-back" href="../../../../generated/maite.protocols.multiobject_tracking.Dataset.html#maite.protocols.multiobject_tracking.Dataset">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Dataset</span><span class="p">(</span>
+    <span class="n">gen</span><span class="o">.</span><span class="n">Dataset</span><span class="p">[</span><span class="n">InputType</span><span class="p">,</span> <span class="n">TargetType</span><span class="p">,</span> <span class="n">DatumMetadataType</span><span class="p">],</span>
+    <span class="n">Protocol</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A dataset protocol for the multi-object tracking AI problem,</span>
+<span class="sd">    providing datum-level access.</span>
+
+<span class="sd">    Methods</span>
+<span class="sd">    -------</span>
+
+<span class="sd">    __getitem__(ind: int) -&gt; tuple[VideoStream,</span>
+<span class="sd">    MultiobjectTrackingTarget, DatumMetadata]</span>
+<span class="sd">        Retrieve an item from the dataset at a given index. The returned</span>
+<span class="sd">        tuple contains a model input; a model target; and datum-specific</span>
+<span class="sd">        metadata.</span>
+
+<span class="sd">    __len__() -&gt; int</span>
+<span class="sd">        Return the number of items in the dataset.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+
+<span class="sd">    metadata : DatasetMetadata</span>
+<span class="sd">        A typed dictionary with information about the dataset. An 'id'</span>
+<span class="sd">        key, which maps to a value of type `str`, is required.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+
+<span class="sd">    We create an implementation of the dataset protocol that returns</span>
+<span class="sd">    items containing dummy model inputs, model targets, and</span>
+<span class="sd">    datum-specific metadata.</span>
+
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from dataclasses import dataclass</span>
+<span class="sd">    &gt;&gt;&gt; from fractions import Fraction</span>
+<span class="sd">    &gt;&gt;&gt; from maite.protocols import DatasetMetadata, multiobject_tracking as mot</span>
+<span class="sd">    &gt;&gt;&gt; rng = np.random.default_rng(0)</span>
+
+<span class="sd">    For the input data, we will generate 4 video streams with 5 frames</span>
+<span class="sd">    each. Each frame consists of 8-bit pixels in 3 color channels, with</span>
+<span class="sd">    a height of 24 pixels and a width of 32 pixels.</span>
+
+<span class="sd">    &gt;&gt;&gt; NUM_STREAMS = 4</span>
+<span class="sd">    &gt;&gt;&gt; NUM_FRAMES = 5</span>
+<span class="sd">    &gt;&gt;&gt; C, H, W = 3, 24, 32</span>
+
+<span class="sd">    &gt;&gt;&gt; streams = list(rng.integers(0, 256, (NUM_STREAMS, NUM_FRAMES, C, H, W), np.uint8))</span>
+
+<span class="sd">    Each video stream will use a frame rate of 15 frames per second and</span>
+<span class="sd">    a clock rate of 90 kHz.</span>
+
+<span class="sd">    &gt;&gt;&gt; FRAME_DURATION = Fraction(1, 15)</span>
+<span class="sd">    &gt;&gt;&gt; TIME_BASE = Fraction(1, 90000)</span>
+
+<span class="sd">    For the target data, each video stream will have two objects. Both</span>
+<span class="sd">    will have a randomly-drawn bounding box in each frame of the stream</span>
+<span class="sd">    (with lower and upper bounds on the width and height), as well as a</span>
+<span class="sd">    label chosen at random from 7 classes, a score, and a tracking id.</span>
+
+<span class="sd">    &gt;&gt;&gt; NUM_OBJECTS = 2</span>
+<span class="sd">    &gt;&gt;&gt; LOWER_BOX_SIZE, UPPER_BOX_SIZE = 6, 12</span>
+<span class="sd">    &gt;&gt;&gt; CLASSES = ("ant", "book", "cat", "duck", "elephant", "fish", "goat")</span>
+
+<span class="sd">    &gt;&gt;&gt; box_sizes = rng.integers(LOWER_BOX_SIZE, UPPER_BOX_SIZE, (NUM_STREAMS, NUM_OBJECTS, NUM_FRAMES, 2))</span>
+<span class="sd">    &gt;&gt;&gt; box_bottom_rights = rng.integers(box_sizes, np.array([W, H]))</span>
+<span class="sd">    &gt;&gt;&gt; box_top_lefts = box_bottom_rights - box_sizes</span>
+
+<span class="sd">    &gt;&gt;&gt; boxes = np.concatenate([box_top_lefts, box_bottom_rights], axis=3)</span>
+<span class="sd">    &gt;&gt;&gt; labels = rng.choice(len(CLASSES), (NUM_STREAMS, NUM_OBJECTS))</span>
+<span class="sd">    &gt;&gt;&gt; scores = np.ones((NUM_STREAMS, NUM_OBJECTS))</span>
+<span class="sd">    &gt;&gt;&gt; track_ids = np.broadcast_to(np.arange(1, 1 + NUM_OBJECTS), (NUM_STREAMS, NUM_OBJECTS))</span>
+<span class="sd">    &gt;&gt;&gt; targets = list(zip(boxes, labels, scores, track_ids))</span>
+
+<span class="sd">    For the datum metadata, each video stream will have a randomly</span>
+<span class="sd">    generated location.</span>
+
+<span class="sd">    &gt;&gt;&gt; longitudes = rng.uniform(-np.pi, np.pi, NUM_STREAMS)</span>
+<span class="sd">    &gt;&gt;&gt; latitudes = np.arcsin(rng.uniform(-1, 1, NUM_STREAMS))</span>
+<span class="sd">    &gt;&gt;&gt; locations = list(np.degrees(np.column_stack((latitudes, longitudes))))</span>
+
+<span class="sd">    Next, we will define the classes that are used to return data.</span>
+
+<span class="sd">    &gt;&gt;&gt; @dataclass</span>
+<span class="sd">    ... class MyVideoFrame:</span>
+<span class="sd">    ...     pixels: np.ndarray</span>
+<span class="sd">    ...     time_s: float</span>
+<span class="sd">    ...     pts: int</span>
+<span class="sd">    ...     frame_index: int</span>
+
+<span class="sd">    &gt;&gt;&gt; @dataclass</span>
+<span class="sd">    ... class MySingleFrameObjectTrackingTarget:</span>
+<span class="sd">    ...     boxes: np.ndarray</span>
+<span class="sd">    ...     labels: np.ndarray</span>
+<span class="sd">    ...     scores: np.ndarray</span>
+<span class="sd">    ...     track_ids: np.ndarray</span>
+
+<span class="sd">    &gt;&gt;&gt; @dataclass</span>
+<span class="sd">    ... class MyMultiobjectTrackingTarget:</span>
+<span class="sd">    ...     frame_tracks: list[MySingleFrameObjectTrackingTarget]</span>
+
+<span class="sd">    &gt;&gt;&gt; class MyDatumMetadata(mot.DatumMetadata):</span>
+<span class="sd">    ...     latitude: float</span>
+<span class="sd">    ...     longitude: float</span>
+
+<span class="sd">    Now we will define a dataset class that can retrieve items from the</span>
+<span class="sd">    lists we randomly generated in order to return a datum.</span>
+
+<span class="sd">    &gt;&gt;&gt; class MyDataset:</span>
+<span class="sd">    ...     metadata: DatasetMetadata = {</span>
+<span class="sd">    ...         "id": "dummy_streams",</span>
+<span class="sd">    ...         "index2label": dict(enumerate(CLASSES)),</span>
+<span class="sd">    ...     }</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...     def __init__(</span>
+<span class="sd">    ...         self, streams: list[np.ndarray], targets: list[tuple[np.ndarray, ...]], locations: list[np.ndarray]</span>
+<span class="sd">    ...     ):</span>
+<span class="sd">    ...         self.streams = streams</span>
+<span class="sd">    ...         self.targets = targets</span>
+<span class="sd">    ...         self.locations = locations</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...     def __len__(self) -&gt; int:</span>
+<span class="sd">    ...         return len(self.streams)</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...     def __getitem__(self, ind: int) -&gt; tuple[list[MyVideoFrame], MyMultiobjectTrackingTarget, MyDatumMetadata]:</span>
+<span class="sd">    ...         if ind &lt; 0 or ind &gt;= len(self):</span>
+<span class="sd">    ...             raise IndexError</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...         stream = [</span>
+<span class="sd">    ...             MyVideoFrame(</span>
+<span class="sd">    ...                 pixels=frame,</span>
+<span class="sd">    ...                 time_s=(frame_index * float(FRAME_DURATION)),</span>
+<span class="sd">    ...                 pts=(frame_index * (FRAME_DURATION // TIME_BASE)),</span>
+<span class="sd">    ...                 frame_index=frame_index,</span>
+<span class="sd">    ...             )</span>
+<span class="sd">    ...             for frame_index, frame in enumerate(self.streams[ind])</span>
+<span class="sd">    ...         ]</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...         boxes, labels, scores, track_ids = self.targets[ind]</span>
+<span class="sd">    ...         frame_tracks = [</span>
+<span class="sd">    ...             MySingleFrameObjectTrackingTarget(boxes[:, frame_index], labels, scores, track_ids)</span>
+<span class="sd">    ...             for frame_index in range(NUM_FRAMES)</span>
+<span class="sd">    ...         ]</span>
+<span class="sd">    ...         target = MyMultiobjectTrackingTarget(frame_tracks=frame_tracks)</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...         latitude, longitude = self.locations[ind]</span>
+<span class="sd">    ...         datum_metadata = MyDatumMetadata(</span>
+<span class="sd">    ...             id=ind,</span>
+<span class="sd">    ...             height=H,</span>
+<span class="sd">    ...             width=W,</span>
+<span class="sd">    ...             time_base=TIME_BASE,</span>
+<span class="sd">    ...             size=self.streams[ind].nbytes,</span>
+<span class="sd">    ...             latitude=latitude,</span>
+<span class="sd">    ...             longitude=longitude,</span>
+<span class="sd">    ...         )</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...         return stream, target, datum_metadata</span>
+
+<span class="sd">    We instantiate this class and inspect the metadata of the items in</span>
+<span class="sd">    the dataset.</span>
+
+<span class="sd">    &gt;&gt;&gt; dataset: mot.Dataset = MyDataset(streams, targets, locations)</span>
+<span class="sd">    &gt;&gt;&gt; print([metadata["id"] for _, _, metadata in dataset])</span>
+<span class="sd">    [0, 1, 2, 3]</span>
+
+<span class="sd">    """</span></div>
+
+
+
+<div class="viewcode-block" id="FieldwiseDataset">
+<a class="viewcode-back" href="../../../../generated/maite.protocols.multiobject_tracking.FieldwiseDataset.html#maite.protocols.multiobject_tracking.FieldwiseDataset">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FieldwiseDataset</span><span class="p">(</span>
+    <span class="n">Dataset</span><span class="p">,</span>
+    <span class="n">gen</span><span class="o">.</span><span class="n">FieldwiseDataset</span><span class="p">[</span><span class="n">InputType</span><span class="p">,</span> <span class="n">TargetType</span><span class="p">,</span> <span class="n">DatumMetadataType</span><span class="p">],</span>
+    <span class="n">Protocol</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A specialization of the `Dataset` protocol with additional accessor</span>
+<span class="sd">    methods for retrieving a model input datum, a model target datum, or</span>
+<span class="sd">    datum-specific metadata.</span>
+
+<span class="sd">    Methods</span>
+<span class="sd">    -------</span>
+<span class="sd">    __getitem__(ind: int) -&gt; tuple[VideoStream,</span>
+<span class="sd">    MultiobjectTrackingTarget, DatumMetadata]</span>
+<span class="sd">        Retrieve an item from the dataset at a given index. The returned</span>
+<span class="sd">        tuple contains a model input datum; a model target datum; and</span>
+<span class="sd">        datum-specific metadata.</span>
+
+<span class="sd">    __len__() -&gt; int</span>
+<span class="sd">        Return the number of items in the dataset.</span>
+
+<span class="sd">    get_input(ind: int, /) -&gt; VideoStream:</span>
+<span class="sd">        Retrieve a model input datum from the dataset at a given index.</span>
+
+<span class="sd">    get_target(ind: int, /) -&gt; MultiobjectTrackingTarget:</span>
+<span class="sd">        Retrieve a model target datum from the dataset at a given index.</span>
+
+<span class="sd">    get_metadata(ind: int, /) -&gt; DatumMetadata:</span>
+<span class="sd">        Retrieve datum-specific metadata from the dataset at a given</span>
+<span class="sd">        index.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+
+<span class="sd">    We generate a dummy set of data and use it with a class that</span>
+<span class="sd">    implements the dataset protocol:</span>
+
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from dataclasses import dataclass</span>
+<span class="sd">    &gt;&gt;&gt; from fractions import Fraction</span>
+<span class="sd">    &gt;&gt;&gt; from maite.protocols import DatasetMetadata, multiobject_tracking as mot</span>
+<span class="sd">    &gt;&gt;&gt; rng = np.random.default_rng(0)</span>
+
+<span class="sd">    For the input data, we will generate 4 video streams with 5 frames</span>
+<span class="sd">    each. Each frame consists of 8-bit pixels in 3 color channels, with</span>
+<span class="sd">    a height of 24 pixels and a width of 32 pixels.</span>
+
+<span class="sd">    &gt;&gt;&gt; NUM_STREAMS = 4</span>
+<span class="sd">    &gt;&gt;&gt; NUM_FRAMES = 5</span>
+<span class="sd">    &gt;&gt;&gt; C, H, W = 3, 24, 32</span>
+
+<span class="sd">    &gt;&gt;&gt; streams = list(rng.integers(0, 256, (NUM_STREAMS, NUM_FRAMES, C, H, W), np.uint8))</span>
+
+<span class="sd">    Each video stream will use a frame rate of 15 frames per second and</span>
+<span class="sd">    a clock rate of 90 kHz.</span>
+
+<span class="sd">    &gt;&gt;&gt; FRAME_DURATION = Fraction(1, 15)</span>
+<span class="sd">    &gt;&gt;&gt; TIME_BASE = Fraction(1, 90000)</span>
+
+<span class="sd">    For the target data, each video stream will have two objects. Both</span>
+<span class="sd">    will have a randomly-drawn bounding box in each frame of the stream</span>
+<span class="sd">    (with lower and upper bounds on the width and height), as well as a</span>
+<span class="sd">    label chosen at random from 7 classes, a score, and a tracking id.</span>
+
+<span class="sd">    &gt;&gt;&gt; NUM_OBJECTS = 2</span>
+<span class="sd">    &gt;&gt;&gt; LOWER_BOX_SIZE, UPPER_BOX_SIZE = 6, 12</span>
+<span class="sd">    &gt;&gt;&gt; CLASSES = ("ant", "book", "cat", "duck", "elephant", "fish", "goat")</span>
+
+<span class="sd">    &gt;&gt;&gt; box_sizes = rng.integers(LOWER_BOX_SIZE, UPPER_BOX_SIZE, (NUM_STREAMS, NUM_OBJECTS, NUM_FRAMES, 2))</span>
+<span class="sd">    &gt;&gt;&gt; box_bottom_rights = rng.integers(box_sizes, np.array([W, H]))</span>
+<span class="sd">    &gt;&gt;&gt; box_top_lefts = box_bottom_rights - box_sizes</span>
+
+<span class="sd">    &gt;&gt;&gt; boxes = np.concatenate([box_top_lefts, box_bottom_rights], axis=3)</span>
+<span class="sd">    &gt;&gt;&gt; labels = rng.choice(len(CLASSES), (NUM_STREAMS, NUM_OBJECTS))</span>
+<span class="sd">    &gt;&gt;&gt; scores = np.ones((NUM_STREAMS, NUM_OBJECTS))</span>
+<span class="sd">    &gt;&gt;&gt; track_ids = np.broadcast_to(np.arange(1, 1 + NUM_OBJECTS), (NUM_STREAMS, NUM_OBJECTS))</span>
+<span class="sd">    &gt;&gt;&gt; targets = list(zip(boxes, labels, scores, track_ids))</span>
+
+<span class="sd">    For the datum metadata, each video stream will have a randomly</span>
+<span class="sd">    generated location.</span>
+
+<span class="sd">    &gt;&gt;&gt; longitudes = rng.uniform(-np.pi, np.pi, NUM_STREAMS)</span>
+<span class="sd">    &gt;&gt;&gt; latitudes = np.arcsin(rng.uniform(-1, 1, NUM_STREAMS))</span>
+<span class="sd">    &gt;&gt;&gt; locations = list(np.degrees(np.column_stack((latitudes, longitudes))))</span>
+
+<span class="sd">    Next, we will define the classes that are used to return data.</span>
+
+<span class="sd">    &gt;&gt;&gt; @dataclass</span>
+<span class="sd">    ... class MyVideoFrame:</span>
+<span class="sd">    ...     pixels: np.ndarray</span>
+<span class="sd">    ...     time_s: float</span>
+<span class="sd">    ...     pts: int</span>
+<span class="sd">    ...     frame_index: int</span>
+
+<span class="sd">    &gt;&gt;&gt; @dataclass</span>
+<span class="sd">    ... class MySingleFrameObjectTrackingTarget:</span>
+<span class="sd">    ...     boxes: np.ndarray</span>
+<span class="sd">    ...     labels: np.ndarray</span>
+<span class="sd">    ...     scores: np.ndarray</span>
+<span class="sd">    ...     track_ids: np.ndarray</span>
+
+<span class="sd">    &gt;&gt;&gt; @dataclass</span>
+<span class="sd">    ... class MyMultiobjectTrackingTarget:</span>
+<span class="sd">    ...     frame_tracks: list[MySingleFrameObjectTrackingTarget]</span>
+
+<span class="sd">    &gt;&gt;&gt; class MyDatumMetadata(mot.DatumMetadata):</span>
+<span class="sd">    ...     latitude: float</span>
+<span class="sd">    ...     longitude: float</span>
+
+<span class="sd">    Now we will define a dataset class that can retrieve items from the</span>
+<span class="sd">    lists we randomly generated in order to return a datum.</span>
+
+<span class="sd">    &gt;&gt;&gt; class MyFieldwiseDataset:</span>
+<span class="sd">    ...     metadata: DatasetMetadata = {</span>
+<span class="sd">    ...         "id": "dummy_streams",</span>
+<span class="sd">    ...         "index2label": dict(enumerate(CLASSES)),</span>
+<span class="sd">    ...     }</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...     def __init__(</span>
+<span class="sd">    ...         self, streams: list[np.ndarray], targets: list[tuple[np.ndarray, ...]], locations: list[np.ndarray]</span>
+<span class="sd">    ...     ):</span>
+<span class="sd">    ...         self.streams = streams</span>
+<span class="sd">    ...         self.targets = targets</span>
+<span class="sd">    ...         self.locations = locations</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...     def __len__(self) -&gt; int:</span>
+<span class="sd">    ...         return len(self.streams)</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...     def __getitem__(self, ind: int) -&gt; tuple[list[MyVideoFrame], MyMultiobjectTrackingTarget, MyDatumMetadata]:</span>
+<span class="sd">    ...         return self.get_input(ind), self.get_target(ind), self.get_metadata(ind)</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...     def get_input(self, ind: int, /) -&gt; list[MyVideoFrame]:</span>
+<span class="sd">    ...         if ind &lt; 0 or ind &gt;= len(self):</span>
+<span class="sd">    ...             raise IndexError</span>
+<span class="sd">    ...         return [</span>
+<span class="sd">    ...             MyVideoFrame(</span>
+<span class="sd">    ...                 pixels=frame,</span>
+<span class="sd">    ...                 time_s=(frame_index * float(FRAME_DURATION)),</span>
+<span class="sd">    ...                 pts=(frame_index * (FRAME_DURATION // TIME_BASE)),</span>
+<span class="sd">    ...                 frame_index=frame_index,</span>
+<span class="sd">    ...             )</span>
+<span class="sd">    ...             for frame_index, frame in enumerate(self.streams[ind])</span>
+<span class="sd">    ...         ]</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...     def get_target(self, ind: int, /) -&gt; MyMultiobjectTrackingTarget:</span>
+<span class="sd">    ...         if ind &lt; 0 or ind &gt;= len(self):</span>
+<span class="sd">    ...             raise IndexError</span>
+<span class="sd">    ...         boxes, labels, scores, track_ids = self.targets[ind]</span>
+<span class="sd">    ...         frame_tracks = [</span>
+<span class="sd">    ...             MySingleFrameObjectTrackingTarget(boxes[:, frame_index], labels, scores, track_ids)</span>
+<span class="sd">    ...             for frame_index in range(NUM_FRAMES)</span>
+<span class="sd">    ...         ]</span>
+<span class="sd">    ...         return MyMultiobjectTrackingTarget(frame_tracks=frame_tracks)</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...     def get_metadata(self, ind: int, /) -&gt; MyDatumMetadata:</span>
+<span class="sd">    ...         if ind &lt; 0 or ind &gt;= len(self):</span>
+<span class="sd">    ...             raise IndexError</span>
+<span class="sd">    ...         latitude, longitude = self.locations[ind]</span>
+<span class="sd">    ...         return MyDatumMetadata(</span>
+<span class="sd">    ...             id=ind,</span>
+<span class="sd">    ...             height=H,</span>
+<span class="sd">    ...             width=W,</span>
+<span class="sd">    ...             time_base=TIME_BASE,</span>
+<span class="sd">    ...             size=self.streams[ind].nbytes,</span>
+<span class="sd">    ...             latitude=latitude,</span>
+<span class="sd">    ...             longitude=longitude,</span>
+<span class="sd">    ...         )</span>
+
+<span class="sd">    We instantiate this class and inspect the metadata of the items in</span>
+<span class="sd">    the dataset.</span>
+
+<span class="sd">    &gt;&gt;&gt; dataset: mot.FieldwiseDataset = MyFieldwiseDataset(streams, targets, locations)</span>
+<span class="sd">    &gt;&gt;&gt; print([metadata["id"] for _, _, metadata in dataset])</span>
+<span class="sd">    [0, 1, 2, 3]</span>
+
+<span class="sd">    """</span></div>
+
+
+
+<div class="viewcode-block" id="DataLoader">
+<a class="viewcode-back" href="../../../../generated/maite.protocols.multiobject_tracking.DataLoader.html#maite.protocols.multiobject_tracking.DataLoader">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DataLoader</span><span class="p">(</span>
+    <span class="n">gen</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">[</span><span class="n">InputType</span><span class="p">,</span> <span class="n">TargetType</span><span class="p">,</span> <span class="n">DatumMetadataType</span><span class="p">],</span>
+    <span class="n">Protocol</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A dataloader protocol for the multi-object tracking AI problem,</span>
+<span class="sd">    providing batch-level access.</span>
+
+<span class="sd">    Methods</span>
+<span class="sd">    -------</span>
+
+<span class="sd">    __iter__() -&gt; Iterator[tuple[Sequence[VideoStream],</span>
+<span class="sd">    Sequence[MultiobjectTrackingTarget], Sequence[DatumMetadata]]]</span>
+<span class="sd">        Iterate over batches. The iterator yields each batch as a tuple</span>
+<span class="sd">        containing a sequence of model inputs; a sequence of model</span>
+<span class="sd">        targets; and a sequence of datum-specific metadata.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+
+<span class="sd">    We create an implementation of the dataloader protocol that yields</span>
+<span class="sd">    batches containing dummy model inputs, model targets, and</span>
+<span class="sd">    datum-specific metadata.</span>
+
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from dataclasses import dataclass</span>
+<span class="sd">    &gt;&gt;&gt; from fractions import Fraction</span>
+<span class="sd">    &gt;&gt;&gt; from itertools import count</span>
+<span class="sd">    &gt;&gt;&gt; from typing import Iterator</span>
+<span class="sd">    &gt;&gt;&gt; from maite.protocols import multiobject_tracking as mot</span>
+
+<span class="sd">    We will yield 2 batches. For the input data in each batch, we will</span>
+<span class="sd">    generate 2 video streams, each with 5 frames composed from 8-bit</span>
+<span class="sd">    pixels in 3 color channels, with a height of 24 pixels and a width</span>
+<span class="sd">    of 32 pixels.</span>
+
+<span class="sd">    &gt;&gt;&gt; NUM_BATCHES = 2</span>
+<span class="sd">    &gt;&gt;&gt; NUM_STREAMS = 2</span>
+<span class="sd">    &gt;&gt;&gt; NUM_FRAMES = 5</span>
+<span class="sd">    &gt;&gt;&gt; C, H, W = 3, 24, 32</span>
+
+<span class="sd">    Each video stream will use a frame rate of 15 frames per second and</span>
+<span class="sd">    a clock rate of 90 kHz.</span>
+
+<span class="sd">    &gt;&gt;&gt; FRAME_DURATION = Fraction(1, 15)</span>
+<span class="sd">    &gt;&gt;&gt; TIME_BASE = Fraction(1, 90000)</span>
+
+<span class="sd">    For the target data in each batch, each video stream will have two</span>
+<span class="sd">    objects. Both will have a randomly-drawn bounding box in each frame</span>
+<span class="sd">    of the stream (with lower and upper bounds on the width and height),</span>
+<span class="sd">    as well as a label chosen at random from 7 classes, a score, and a</span>
+<span class="sd">    tracking id.</span>
+
+<span class="sd">    &gt;&gt;&gt; NUM_OBJECTS = 2</span>
+<span class="sd">    &gt;&gt;&gt; LOWER_BOX_SIZE, UPPER_BOX_SIZE = 6, 12</span>
+<span class="sd">    &gt;&gt;&gt; CLASSES = ("ant", "book", "cat", "duck", "elephant", "fish", "goat")</span>
+
+<span class="sd">    For the datum metadata in each batch, each video stream will have a</span>
+<span class="sd">    randomly generated location.</span>
+
+<span class="sd">    We will define the classes that are used to return data.</span>
+
+<span class="sd">    &gt;&gt;&gt; @dataclass</span>
+<span class="sd">    ... class MyVideoFrame:</span>
+<span class="sd">    ...     pixels: np.ndarray</span>
+<span class="sd">    ...     time_s: float</span>
+<span class="sd">    ...     pts: int</span>
+<span class="sd">    ...     frame_index: int</span>
+
+<span class="sd">    &gt;&gt;&gt; @dataclass</span>
+<span class="sd">    ... class MySingleFrameObjectTrackingTarget:</span>
+<span class="sd">    ...     boxes: np.ndarray</span>
+<span class="sd">    ...     labels: np.ndarray</span>
+<span class="sd">    ...     scores: np.ndarray</span>
+<span class="sd">    ...     track_ids: np.ndarray</span>
+
+<span class="sd">    &gt;&gt;&gt; @dataclass</span>
+<span class="sd">    ... class MyMultiobjectTrackingTarget:</span>
+<span class="sd">    ...     frame_tracks: list[MySingleFrameObjectTrackingTarget]</span>
+
+<span class="sd">    &gt;&gt;&gt; class MyDatumMetadata(mot.DatumMetadata):</span>
+<span class="sd">    ...     latitude: float</span>
+<span class="sd">    ...     longitude: float</span>
+
+<span class="sd">    Now we will define the dataloader class. It assigns sequential 'id'</span>
+<span class="sd">    values in the datum metadata, but otherwise generates random values.</span>
+
+<span class="sd">    &gt;&gt;&gt; class MyDataLoader:</span>
+<span class="sd">    ...     def __iter__(</span>
+<span class="sd">    ...         self,</span>
+<span class="sd">    ...     ) -&gt; Iterator[tuple[list[list[MyVideoFrame]], list[MyMultiobjectTrackingTarget], list[MyDatumMetadata]]]:</span>
+<span class="sd">    ...         rng = np.random.default_rng(0)</span>
+<span class="sd">    ...         datum_id = count()</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...         for _ in range(NUM_BATCHES):</span>
+<span class="sd">    ...             stream_data = list(rng.integers(0, 256, (NUM_STREAMS, NUM_FRAMES, C, H, W), np.uint8))</span>
+<span class="sd">    ...             streams: list[list[MyVideoFrame]] = [</span>
+<span class="sd">    ...                 [</span>
+<span class="sd">    ...                     MyVideoFrame(</span>
+<span class="sd">    ...                         pixels=frame_pixels,</span>
+<span class="sd">    ...                         time_s=(frame_index * float(FRAME_DURATION)),</span>
+<span class="sd">    ...                         pts=(frame_index * (FRAME_DURATION // TIME_BASE)),</span>
+<span class="sd">    ...                         frame_index=frame_index,</span>
+<span class="sd">    ...                     )</span>
+<span class="sd">    ...                     for frame_index, frame_pixels in enumerate(stream_datum)</span>
+<span class="sd">    ...                 ]</span>
+<span class="sd">    ...                 for stream_datum in stream_data</span>
+<span class="sd">    ...             ]</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...             box_sizes = rng.integers(LOWER_BOX_SIZE, UPPER_BOX_SIZE, (NUM_STREAMS, NUM_OBJECTS, NUM_FRAMES, 2))</span>
+<span class="sd">    ...             box_bottom_rights = rng.integers(box_sizes, np.array([W, H]))</span>
+<span class="sd">    ...             box_top_lefts = box_bottom_rights - box_sizes</span>
+<span class="sd">    ...             targets: list[MyMultiobjectTrackingTarget] = [</span>
+<span class="sd">    ...                 MyMultiobjectTrackingTarget(</span>
+<span class="sd">    ...                     frame_tracks=[</span>
+<span class="sd">    ...                         MySingleFrameObjectTrackingTarget(boxes[:, frame_index], labels, scores, track_ids)</span>
+<span class="sd">    ...                         for frame_index in range(NUM_FRAMES)</span>
+<span class="sd">    ...                     ]</span>
+<span class="sd">    ...                 )</span>
+<span class="sd">    ...                 for boxes, labels, scores, track_ids in zip(</span>
+<span class="sd">    ...                     np.concatenate([box_top_lefts, box_bottom_rights], axis=3),</span>
+<span class="sd">    ...                     rng.choice(len(CLASSES), (NUM_STREAMS, NUM_OBJECTS)),</span>
+<span class="sd">    ...                     np.ones((NUM_STREAMS, NUM_OBJECTS)),</span>
+<span class="sd">    ...                     np.broadcast_to(np.arange(1, 1 + NUM_OBJECTS), (NUM_STREAMS, NUM_OBJECTS)),</span>
+<span class="sd">    ...                 )</span>
+<span class="sd">    ...             ]</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...             longitudes = rng.uniform(-np.pi, np.pi, NUM_STREAMS)</span>
+<span class="sd">    ...             latitudes = np.arcsin(rng.uniform(-1, 1, NUM_STREAMS))</span>
+<span class="sd">    ...             locations = np.degrees(np.column_stack((latitudes, longitudes)))</span>
+<span class="sd">    ...             datum_metadata: list[MyDatumMetadata] = [</span>
+<span class="sd">    ...                 MyDatumMetadata(</span>
+<span class="sd">    ...                     id=next(datum_id),</span>
+<span class="sd">    ...                     height=H,</span>
+<span class="sd">    ...                     width=W,</span>
+<span class="sd">    ...                     time_base=TIME_BASE,</span>
+<span class="sd">    ...                     size=stream_datum.nbytes,</span>
+<span class="sd">    ...                     latitude=latitude,</span>
+<span class="sd">    ...                     longitude=longitude,</span>
+<span class="sd">    ...                 )</span>
+<span class="sd">    ...                 for stream_datum, (latitude, longitude) in zip(stream_data, locations)</span>
+<span class="sd">    ...             ]</span>
+<span class="sd">    ...</span>
+<span class="sd">    ...             yield streams, targets, datum_metadata</span>
+
+<span class="sd">    We instantiate this class and inspect the datum metadata returned in</span>
+<span class="sd">    each batch.</span>
+
+<span class="sd">    &gt;&gt;&gt; dataloader: mot.DataLoader = MyDataLoader()</span>
+<span class="sd">    &gt;&gt;&gt; print([[metadata["id"] for metadata in datum_metadata] for _, _, datum_metadata in dataloader])</span>
+<span class="sd">    [[0, 1], [2, 3]]</span>
+
+<span class="sd">    """</span></div>
+
+
+
+<div class="viewcode-block" id="Model">
+<a class="viewcode-back" href="../../../../generated/maite.protocols.multiobject_tracking.Model.html#maite.protocols.multiobject_tracking.Model">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Model</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">Model</span><span class="p">[</span><span class="n">InputType</span><span class="p">,</span> <span class="n">TargetType</span><span class="p">],</span> <span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A model protocol for the multi-object tracking AI problem.</span>
+
+<span class="sd">    Implementers must provide a `__call__` method that operates on a batch of model</span>
+<span class="sd">    inputs (as `Sequence[VideoStream]`) and returns a batch of model targets (as</span>
+<span class="sd">    `Sequence[MultiobjectTrackingTarget]`)</span>
+
+<span class="sd">    Methods</span>
+<span class="sd">    -------</span>
+
+<span class="sd">    __call__(input_batch: Sequence[VideoStream]) -&gt; Sequence[MultiobjectTrackingTarget]</span>
+<span class="sd">        Make a model prediction for inputs in input batch. Input batch is expected to</span>
+<span class="sd">        be `Sequence[VideoStream]`. Target batch is expected to be</span>
+<span class="sd">        `Sequence[MultiobjectTrackingTarget]`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+
+<span class="sd">    metadata : ModelMetadata</span>
+<span class="sd">        A typed dictionary containing at least an 'id' field of type str</span>
+
+<span class="sd">    """</span></div>
+
+
+
+<div class="viewcode-block" id="Metric">
+<a class="viewcode-back" href="../../../../generated/maite.protocols.multiobject_tracking.Metric.html#maite.protocols.multiobject_tracking.Metric">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Metric</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">Metric</span><span class="p">[</span><span class="n">TargetType</span><span class="p">,</span> <span class="n">DatumMetadataType</span><span class="p">],</span> <span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A metric protocol for the multi-object tracking AI problem.</span>
+
+<span class="sd">    A metric in this sense is expected to measure the level of agreement between model</span>
+<span class="sd">    predictions and ground-truth labels.</span>
+
+<span class="sd">    Methods</span>
+<span class="sd">    -------</span>
+
+<span class="sd">    update(</span>
+<span class="sd">      pred_batch: Sequence[MultiobjectTrackingTarget],</span>
+<span class="sd">      target_batch: Sequence[MultiobjectTrackingTarget],</span>
+<span class="sd">      metadata_batch: Sequence[DatumMetadata]</span>
+<span class="sd">    ) -&gt; None</span>
+<span class="sd">        Add predictions and targets (and metadata if applicable) to metric's cache for later calculation.</span>
+
+<span class="sd">    compute() -&gt; Mapping[str, Any]</span>
+<span class="sd">        Compute metric value(s) for currently cached predictions and targets, returned as</span>
+<span class="sd">        a read-only mapping.</span>
+
+<span class="sd">    reset() -&gt; None</span>
+<span class="sd">        Clear contents of current metric's cache of predictions and targets.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+
+<span class="sd">    metadata : MetricMetadata</span>
+<span class="sd">        A typed dictionary containing at least an 'id' field of type str</span>
+<span class="sd">    """</span></div>
+
+
+
+<div class="viewcode-block" id="Augmentation">
+<a class="viewcode-back" href="../../../../generated/maite.protocols.multiobject_tracking.Augmentation.html#maite.protocols.multiobject_tracking.Augmentation">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Augmentation</span><span class="p">(</span>
+    <span class="n">gen</span><span class="o">.</span><span class="n">Augmentation</span><span class="p">[</span>
+        <span class="n">InputType</span><span class="p">,</span>
+        <span class="n">TargetType</span><span class="p">,</span>
+        <span class="n">DatumMetadataType</span><span class="p">,</span>
+        <span class="n">InputType</span><span class="p">,</span>
+        <span class="n">TargetType</span><span class="p">,</span>
+        <span class="n">DatumMetadataType</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">Protocol</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    An augmentation protocol for the multi-object tracking AI problem.</span>
+
+<span class="sd">    An augmentation is expected to take a batch of data and return a modified version of</span>
+<span class="sd">    that batch. Implementers must provide a single method that takes and returns a</span>
+<span class="sd">    labeled data batch, where a labeled data batch is represented by a tuple of types</span>
+<span class="sd">    `Sequence[VideoStream]`, `Sequence[MultiobjectTrackingTarget]`, and</span>
+<span class="sd">    `Sequence[DatumMetadata]`. These correspond to the model input batch type,</span>
+<span class="sd">    model target batch type, and datum-level metadata batch type, respectively.</span>
+
+<span class="sd">    Methods</span>
+<span class="sd">    -------</span>
+
+<span class="sd">    __call__(datum: tuple[Sequence[VideoStream], Sequence[MultiobjectTrackingTarget], Sequence[DatumMetadata]]) -&gt;\</span>
+<span class="sd">          tuple[Sequence[VideoStream], Sequence[MultiobjectTrackingTarget], Sequence[DatumMetadata]])</span>
+<span class="sd">        Return a modified version of original data batch. A data batch is represented</span>
+<span class="sd">        by a tuple of model input batch (as `Sequence[VideoStream]`, model target batch</span>
+<span class="sd">        (as `Sequence[MultiobjectTrackingTarget]`, and batch metadata</span>
+<span class="sd">        (as `Sequence[DatumMetadata]`), respectively.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+
+<span class="sd">    metadata : AugmentationMetadata</span>
+<span class="sd">        A typed dictionary containing at least an 'id' field of type str</span>
+<span class="sd">    """</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024 Massachusetts Institute of Technology.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
